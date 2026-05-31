@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submitted Documents</title>
+    <link rel="stylesheet" href="../css/document.css">
+    <style>
+        table { width:100%; border-collapse:collapse; }
+        th, td { padding:10px; border:1px solid #ccc; }
+        th { background:black; color:white; }
+    </style>
+</head>
+<body>
+
+<h2>Submitted Documents</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Case ID</th>
+            <th>File Name</th>
+            <th>Uploaded By</th>
+            <th>Upload Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="docTable">
+      
+    </tbody>
+</table>
+
+<script>
+fetch("fetch_documents.php")
+.then(res => res.text())
+.then(data => {
+    document.getElementById("docTable").innerHTML = data;
+});
+</script>
+
+</body>
+</html>

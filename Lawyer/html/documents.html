@@ -1,0 +1,156 @@
+<!-- html/documents.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Hub - Document Management</title>
+    <!-- Core UI Asset Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/documents.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SEPARATED NAVIGATION SIDEBAR MOUNT OBJECT -->
+        <div id="navigation-sidebar-container"></div>
+
+        <!-- MAIN VIEWPORT STAGE -->
+        <main class="main-viewport">
+
+            <!-- Global Component Workspace Layout Header -->
+            <header class="top-header">
+                <div class="title-context">
+                    <h1>Documents</h1>
+                </div>
+                <div id="global-header-actions-mount"></div>
+            </header>
+
+            <!-- Page Specific Context Banner Deck -->
+            <div class="page-context-banner">
+                <h2>Document Management</h2>
+                <p>Upload and manage case-wise legal documents</p>
+            </div>
+
+            <!-- Metrics Section -->
+            <section class="metrics-section">
+                <div class="metric-card card-amber">
+                    <div class="m-data">
+                        <h3>TOTAL DOCUMENTS</h3>
+                        <p id="total-documents">0</p>
+                    </div>
+                    <div class="m-icon"><i class="fa-solid fa-file-lines"></i></div>
+                </div>
+                <div class="metric-card card-emerald">
+                    <div class="m-data">
+                        <h3>STORAGE USED</h3>
+                        <p id="storage-used">0.00 MB</p>
+                    </div>
+                    <div class="m-icon"><i class="fa-solid fa-database"></i></div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section class="upload-panel">
+                <div class="panel-card-header">
+                    <h3><i class="fa-solid fa-cloud-arrow-up"></i> <span>Upload New Document</span></h3>
+                </div>
+                <div class="panel-body">
+                    <form id="upload-document-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Select Case</label>
+                                <select id="case-select" required class="form-input">
+                                    <option value="">Choose a case</option>
+                                    <!-- Populated via JS -->
+                                </select>
+                                <small class="field-hint">Documents will be attached to the selected case.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Document Type</label>
+                                <select id="document-type" required class="form-input">
+                                    <option value="">Select Document Type</option>
+                                    <option value="Evidence">Evidence</option>
+                                    <option value="Legal Draft">Legal Draft</option>
+                                    <option value="Affidavit">Affidavit</option>
+                                    <option value="Identity Proof">Identity Proof</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <small class="field-hint">Choose the document category before uploading.</small>
+                            </div>
+                        </div>
+
+                        <div class="drop-zone" id="drop-zone">
+                            <div class="drop-zone-content">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <h4>Select a document to upload</h4>
+                                <p>PDF or DOCX (Max 10MB)</p>
+                                <span id="file-name-display">No file selected</span>
+                                <input type="file" id="file-input" hidden accept=".pdf,.docx,.doc">
+                                <button type="button" class="btn-choose" onclick="document.getElementById('file-input').click()">Choose File</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-upload-submit">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Upload Document
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Documents Table Section -->
+            <section class="documents-data-panel">
+                <div class="panel-card-header">
+                    <h3><i class="fa-solid fa-folder-open"></i> <span>My Documents</span></h3>
+                </div>
+
+                <div class="filter-controls">
+                    <select id="filter-case" class="form-input filter-select">
+                        <option value="all">All Cases</option>
+                        <!-- Populated via JS -->
+                    </select>
+                    <button class="btn-filter" id="btn-filter"><i class="fa-solid fa-filter"></i> Filter</button>
+                    <button class="btn-reset" id="btn-reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>CASE</th>
+                                <th>CLIENT</th>
+                                <th>UPLOADED BY</th>
+                                <th>TYPE</th>
+                                <th>NAME</th>
+                                <th>SIZE</th>
+                                <th>HASH (SHA-256)</th>
+                                <th>UPLOADED ON</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documents-tbody">
+                            <tr>
+                                <td colspan="10" class="placeholder-text">Loading documents...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Core App Execution Module Layer Scripts Linkages -->
+    <script src="../js/navigation.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/documents.js"></script>
+</body>
+
+</html>

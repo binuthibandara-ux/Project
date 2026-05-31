@@ -1,0 +1,6 @@
+<!-- Default Avatar SVG -->
+<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="60" fill="#6366f1"/>
+  <circle cx="60" cy="45" r="20" fill="#ffffff"/>
+  <path d="M 30 85 Q 30 65 60 65 Q 90 65 90 85 Q 90 105 60 105 Q 30 105 30 85" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,298 @@
+
+/*====================================== HERO & SEARCH section =========================================*/
+
+.service-hero-section {
+    width: 100%;
+    height: 90vh;
+    position: relative;
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    text-align: center;
+    padding: 100px 20px;
+    background: var(--bg-main-gradient);
+    
+  
+    
+    
+    
+}
+
+
+.hero-textbox {
+    color: var(--gold);
+    font-size: 22px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+
+.hero-textbox h2 {
+ 
+    color: var(--heading-color);
+    margin-bottom: 20px;
+    text-transform: none; 
+    letter-spacing: 1px;
+    
+}
+
+.family-law-description {
+    line-height: 1.6;
+    color: var(--body-color);
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+
+.branding img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+
+    border:2px solid var(--gold);
+}
+
+/*---service grid----*/
+
+.service-grid-section {
+    background-color:var(--surface-main);
+    padding: 60px 0;
+}
+
+
+.grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    
+    display: grid;
+     
+    gap: 15px;
+    grid-template-columns: repeat(3, 1fr); 
+    grid-auto-rows: 1fr; 
+}
+
+
+.card {
+    background:var(--surface-card);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;     
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #181818;
+}
+
+
+.card h3 {
+    color: var(--brand-primary);
+    margin-bottom: 15px;
+    font-weight: 100;
+    text-align: center;
+}
+
+.card p {
+    color: var(--body-color);
+    line-height: 1.6;
+    margin-bottom: 15px;
+
+    flex-grow: 1; 
+}
+
+.card p strong {
+    color: var(--brand-primary);
+}
+
+.card-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.card-list li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+    color: #b0b0b0; 
+}
+
+.card-list li strong {
+    color: var(--brand-primary);
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+/*==================Lawyers list section==================================*/
+.specialist-lawyers-section {
+    padding: 80px 0;
+    background-color:var(--surface-main);
+}
+
+.specialist-lawyers-section .container {
+    max-width: 1000px;
+    margin: 0;
+    padding: 0 40px;
+}
+
+.specialist-lawyers-section h2 {
+    text-align: left;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.lawyer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.lawyer-list-item {
+    display: flex;
+    flex-direction: column;
+    padding: 25px 30px;
+    border-radius: 4px;
+    background: var(--surface-card);
+    border-left: 4px solid var(--brand-primary);
+    
+}
+
+.lawyer-list-item:hover {
+    background: var(--bg-card-clickable);
+}
+
+.lawyer-header {
+    margin-bottom: 5px;
+}
+
+.lawyer-name h3 {
+    color: var(--clr-white);
+    margin-bottom: 5px;
+}
+
+.lawyer-specialty
+.lawyer-experience {
+     color: var(--text-muted);
+}
+
+
+.lawyer-divider {
+    color: var(--clr-gold-dark);
+    font-weight: 100;
+    margin: 0 10px;
+}
+
+
+
+
+
+
+/*=======================================Media query==================================*/
+
+@media (max-width: 768px){
+    /*layout stack*/
+    .story-container, 
+    .vm-container {
+        flex-direction: column !important;
+        padding: 40px 20px;
+    }
+    
+    .vision-card, .mission-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .hero-section {
+        min-height: 60vh;
+        padding: 60px 20px;
+    }
+
+    .justified-p {        
+        text-align: left;
+        word-wrap: break-word;
+        }
+
+
+    /*lawyer list section*/
+    .lawyer-list-item {
+        text-align: left;
+        gap: 20px;
+        padding: 20px;
+        } 
+
+}
+
+
+
+
+@media (max-width: 600px){ /*Phones*/
+    .header-container {
+        flex-direction: column; /*stacks the logo and the buttons */
+        align-items: center;
+    }
+       
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    
+}
+
+
+@media (max-width: 500px) and (min-width: 300px) {
+    .header-section {
+        padding: 0 10px;
+    }   
+}
+
+
+
+
+@media (max-width: 480px) {
+    .lawyer-subheader p {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    .lawyer-divider {
+        display: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

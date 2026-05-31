@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Lawyers - JusticeHub</title>
+    <link rel="stylesheet" href="../css/manage_lawyer.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2 class="logo-text">JusticeHub</h2>
+            <img src="../img/logo2.jpeg" class="brand-logo" alt="JusticeHub Logo">
+           
+        </div>
+
+        <ul class="menu">
+            <li><a href="adminstyle.html">Dashboard</a></li>
+            <li><a href="ManageUsers.html">Manage Users</a></li>
+            <li><a href="ManageLawyers.html" class="active">Manage Lawyers</a></li>
+            <li><a href="Appointment.html">Appointments</a></li>
+            <li><a href="cases.html">Manage Cases</a></li>
+            <li><a href="upload_documents.html">Upload Case Documents</a></li>
+        </ul>
+
+        <a href="../php/logout.php" class="logout-btn">Log out</a>
+    </aside>
+
+    <div class="main">
+        <div class="page-container">
+
+            <div class="topbar">
+                <h2>Manage Lawyers</h2>
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+                    <div class="orbit">
+                        <span class="sun">☀️</span>
+                        <span class="moon">🌙</span>
+                        <span class="dot"></span>
+                    </div>
+                </button>
+            </div>
+
+            <div class="top-actions">
+                <input type="text" id="searchInput" placeholder="Search lawyers...">
+
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                </select>
+
+                <button id="searchBtn" class="primary-btn">Search</button>
+                <a href="lawyer_registration.html" class="add-lawyer-btn">+ Add Lawyer</a>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Qualification</th>
+                        <th>Experience</th>
+                        <th>Fee</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="lawyerTable"></tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<script src="../js/manage_lawyers.js"></script>
+</body>
+</html>

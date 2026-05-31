@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Lawyer - JusticeHub</title>
+    <link rel="stylesheet" href="../css/edit_lawyer.css">
+</head>
+<body>
+
+<div class="page-container">
+
+    <h2>Edit Lawyer</h2>
+
+    <form action="../php/update_lawyer.php" method="POST" class="edit-form">
+
+        <!-- ID (hidden) -->
+        <input type="hidden" name="lawyer_id" id="lawyer_id">
+
+        <label>Full Name</label>
+        <input type="text" name="full_name" id="full_name" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone_no" id="phone_no" required>
+
+        <label>Qualification</label>
+        <input type="text" name="qualification" id="qualification" required>
+
+        <label>Experience (Years)</label>
+        <input type="number" name="experience_years" id="experience_years" required>
+
+        <label>Consultation Fee</label>
+        <input type="number" name="consultation_fee" id="consultation_fee" required>
+
+        
+        <label>Status</label>
+        <select name="status" id="status">
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+        </select>
+
+        <button type="submit" class="primary-btn">
+            Update Lawyer
+        </button>
+
+    </form>
+
+</div>
+
+<script src="../js/edit_lawyer.js"></script>
+
+</body>
+</html>

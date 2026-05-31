@@ -1,0 +1,133 @@
+<!-- html/availability.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Hub - Availability Management</title>
+    <!-- Core UI Asset Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/availability.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SEPARATED NAVIGATION SIDEBAR MOUNT OBJECT -->
+        <div id="navigation-sidebar-container"></div>
+
+        <!-- MAIN VIEWPORT STAGE -->
+        <main class="main-viewport">
+
+            <!-- Global Component Workspace Layout Header -->
+            <header class="top-header">
+                <div class="title-context">
+                    <h1>My Availability</h1>
+                </div>
+                <!-- INJECTS MODAL, NOTIFICATIONS AND LIGHT TOGLE FROM PREVIOUS FIXES -->
+                <div id="global-header-actions-mount"></div>
+            </header>
+
+            <!-- Page Specific Context Banner Deck -->
+            <div class="page-context-banner">
+                <h2>My Availability Schedule</h2>
+                <p>Set your working hours and availability for client appointments</p>
+            </div>
+
+            <!-- MONTHLY CALENDAR SECTION -->
+            <section class="availability-data-panel">
+                <div class="panel-card-header">
+                    <h3><i class="fa-solid fa-calendar-days"></i> <span>Monthly Availability Calendar</span></h3>
+                </div>
+
+                <div class="calendar-container">
+                    <!-- Calendar Header with Navigation -->
+                    <div class="calendar-header">
+                        <button class="nav-btn prev-month" id="prev-month"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="month-display">
+                            <span id="month-year">May 2026</span>
+                            <span class="today-indicator" id="today-label"></span>
+                        </div>
+                        <button class="nav-btn next-month" id="next-month"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+
+                    <!-- Day of Week Headers -->
+                    <div class="calendar-weekdays">
+                        <div class="weekday">SUN</div>
+                        <div class="weekday">MON</div>
+                        <div class="weekday">TUE</div>
+                        <div class="weekday">WED</div>
+                        <div class="weekday">THU</div>
+                        <div class="weekday">FRI</div>
+                        <div class="weekday">SAT</div>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Days will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Calendar Legend -->
+                    <div class="calendar-legend">
+                        <div class="legend-item">
+                            <span class="legend-box available"></span>
+                            <label>Available</label>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box unavailable"></span>
+                            <label>Unavailable</label>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box not-set"></span>
+                            <label>Not Set</label>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box today"></span>
+                            <label>Today</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WEEKLY SCHEDULE SECTION -->
+            <section class="availability-data-panel">
+                <div class="panel-card-header">
+                    <h3><i class="fa-solid fa-calendar-week"></i> <span id="weekly-title">Weekly Schedule</span></h3>
+                </div>
+
+                <div class="weekly-schedule" id="weekly-schedule">
+                    <!-- Weekly schedule will be populated by JavaScript -->
+                </div>
+
+                <!-- Statistics Summary -->
+                <div class="availability-stats">
+                    <div class="stat-box available-stat">
+                        <div class="stat-label">AVAILABLE HOURS</div>
+                        <div class="stat-value" id="available-hours">0/7</div>
+                    </div>
+                    <div class="stat-box unavailable-stat">
+                        <div class="stat-label">UNAVAILABLE HOURS</div>
+                        <div class="stat-value" id="unavailable-hours">0/7</div>
+                    </div>
+                    <div class="stat-box not-set-stat">
+                        <div class="stat-label">NOT SET</div>
+                        <div class="stat-value" id="not-set-hours">0/7</div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Core App Execution Module Layer Scripts Linkages -->
+    <script src="../js/navigation.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/availability.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@300;400&family=Libre+Baskerville:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/login.css">
+     <title>Login</title>
+</head>   
+<body>
+   
+<main class="login-main">
+<div class="login-container">
+    <h2>Login</h2>
+
+    <form id="loginForm">
+
+        
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="form-group password-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" placeholder="Enter password" required>
+                <span id="togglePassword" class="show-hide">
+                    <i class="fas fa-eye" id="toggleIcon"></i>
+                </span>
+            </div>
+        </div>
+
+        <div class="link-group">
+            <a href="#" class="forgot-password">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        <div class="register-link">
+            Don't have an account? <a href="client_register.html">Create Account</a>
+        </div>
+ </form>
+</div>
+<footer class="minimal-footer">
+    <div class="footer-bottom">
+        <p>© 2026 Justice Hub. All Rights Reserved</p>
+    </div>
+</footer>  
+</main>
+<script src="../js/login.js"></script>
+</body>
+</html>
+
+
+

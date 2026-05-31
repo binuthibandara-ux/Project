@@ -1,0 +1,93 @@
+<!-- html/cases.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Hub - My Cases</title>
+    <!-- Core UI Asset Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/cases.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SEPARATED NAVIGATION SIDEBAR MOUNT OBJECT -->
+        <div id="navigation-sidebar-container"></div>
+
+        <!-- MAIN VIEWPORT STAGE -->
+        <main class="main-viewport">
+
+            <!-- Global Component Workspace Layout Header -->
+            <header class="top-header">
+                <div class="title-context">
+                    <h1>My Cases</h1>
+                </div>
+                <!-- INJECTS MODAL, NOTIFICATIONS AND LIGHT TOGLE FROM PREVIOUS FIXES -->
+                <div id="global-header-actions-mount"></div>
+            </header>
+
+            <!-- Page Specific Context Banner Deck -->
+            <div class="page-context-banner">
+                <h2>My Cases</h2>
+                <p>Track and update your client case lifecycle</p>
+            </div>
+
+            <!-- Filter Status Tab Bar Strip -->
+            <section class="control-filter-panel">
+                <div class="filter-tab-group">
+                    <button class="filter-badge-btn active" data-status="all">All (<span id="count-all">0</span>)</button>
+                    <button class="filter-badge-btn" data-status="case filed">Case Filed (<span id="count-filed">0</span>)</button>
+                    <button class="filter-badge-btn" data-status="in progress">In Progress (<span id="count-progress">0</span>)</button>
+                    <button class="filter-badge-btn" data-status="hearing scheduled">Hearing Scheduled (<span id="count-hearing">0</span>)</button>
+                    <button class="filter-badge-btn" data-status="evidence submission">Evidence Submission (<span id="count-evidence">0</span>)</button>
+                    <button class="filter-badge-btn" data-status="case closed">Case Closed (<span id="count-closed">0</span>)</button>
+                </div>
+            </section>
+
+            <!-- Primary Data Presentation Layout Card Container -->
+            <section class="cases-data-panel">
+                <div class="panel-card-header">
+                    <h3><i class="fa-solid fa-suitcase"></i> <span>Case Management</span></h3>
+                </div>
+
+                <div class="info-alert">
+                    <i class="fa-solid fa-circle-info"></i> Click a case row to view its simple status badge in a popup.
+                </div>
+
+                <div class="cases-table-container">
+                    <!-- Dynamic Grid Row Table Structure -->
+                    <div class="table-header-grid">
+                        <div class="col-case">CASE</div>
+                        <div class="col-client">CLIENT</div>
+                        <div class="col-progress">PROGRESS</div>
+                        <div class="col-hearing">NEXT HEARING</div>
+                        <div class="col-status">STATUS</div>
+                        <div class="col-update">UPDATE STATUS</div>
+                    </div>
+
+                    <!-- Dynamic Row Item Feeds Mount Target Wrapper -->
+                    <div id="cases-rows-feed" class="table-body-rows">
+                        <div class="placeholder-loading-state">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Syncing case records...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Core App Execution Module Layer Scripts Linkages -->
+    <script src="../js/navigation.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/cases.js"></script>
+</body>
+
+</html>

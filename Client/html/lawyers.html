@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Lawyers</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..0" />
+
+<link rel="stylesheet" href="../css/global.css">
+
+    <link rel="stylesheet" href="../css/lawyers.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="header-container">
+
+        <div class="branding">
+            <img src="../img/logo1.jpeg"
+                 alt="Justice Hub Logo">
+
+            <span class="brand-name">
+                <h2>Justice Hub</h2>
+            </span>
+        </div>
+
+        <div class="header-controls">
+
+            <div class="button-group">
+
+                <a href="client_register.html"
+                   class="btn-black">
+                    Sign Up
+                </a>
+
+                <a href="login.html"
+                   class="btn-black">
+                    Login
+                </a>
+
+                <a href="appointment_booking.html"
+                   class="btn-gold">
+                    Book Appointment
+                </a>
+
+            </div>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="header-container">
+
+        <nav class="menu-group">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="about.html">
+                About Us
+            </a>
+
+            <a href="lawyers.html"
+               class="active">
+                Lawyers
+            </a>
+
+            <a href="contact.html">
+                Contact Us
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<div class="lawyer-page">
+
+<h1>Registered Lawyers</h1>
+
+<div class="filter-box">
+
+    <select id="practiceArea">
+
+    <option value="">Select Practice Area</option>
+
+    <optgroup label="Family Law">
+
+        <option value="Child Custody">
+            Child Custody
+        </option>
+         <option value="Void Marriage">
+            Void Marriage
+        </option>
+         <option value="Judicial Separation">
+            Judicial Separation
+        </option>
+         <option value="Alimony / Maintenance">
+            Alimony / Maintenance
+        </option>
+         <option value="Legal Adoption">
+            Legal Adoption
+        </option>
+        <option value="Marriage & Divorce">
+            Marriage & Divorce
+        </option>
+
+    </optgroup>
+
+    <optgroup label="Civil Law">
+
+        <option value="Money Recovery">
+            Money Recovery
+        </option>
+        <option value="Contract Disputes">
+            Contract Disputes
+        </option>
+         <option value="Partition Actions">
+            Partition Actions
+        </option>
+         <option value="Commercial Disputes">
+            Commercial Disputes
+        </option>
+         <option value="Delict (Personal Injury)">
+            Delict (Personal Injury)
+        </option>
+
+    </optgroup>
+
+    <optgroup label="Property Law">
+
+        <option value="Land Registration">
+            Land Registration
+        </option>
+        <option value="Partition of Common Property">
+            Partition of Common Property
+        </option>
+         <option value="Condominium Ownership">
+            Condominium Ownership
+        </option>
+         <option value="State Land Alienation">
+            State Land Alienation
+        </option>
+
+    </optgroup>
+
+    <optgroup label="Corporate Law">
+
+        <option value="Company Incorporation">
+            Company Incorporation
+        </option>
+
+        <option value="Director Duties & Liabilities">
+            Director Duties & Liabilities
+        </option>
+         <option value="Shareholder Rights">
+            Shareholder Rights
+        </option>
+         <option value="Corporate Governance">
+            Corporate Governance
+        </option>
+         <option value="Foreign Investment & BOI Compliance">
+            Foreign Investment & BOI Compliance
+        </option>
+         <option value="Winding Up & Insolvency">
+            Winding Up & Insolvency
+        </option>
+
+    </optgroup>
+
+    <optgroup label="Immigration Law">
+
+        <option value="Short-stay ETA & Visas">
+            Short-stay ETA & Visas
+        </option>
+        <option value="Digital Nomad Visa">
+            Digital Nomad Visa
+        </option>
+         <option value="Residence Visa">
+            Residence Visa
+        </option>
+         <option value="Dual Citizenship">
+            Dual Citizenship
+        </option>
+         <option value="Resident Guest Scheme">
+            Resident Guest Scheme
+        </option>
+         <option value="Visa Extensions & Compliance">
+            Visa Extensions & Compliance
+        </option>
+
+    </optgroup>
+
+    <optgroup label="Banking & Finance Law">
+
+        <option value="Commercial Bank Licensing">
+            Commercial Bank Licensing
+        </option>
+        <option value="Parate Execution">
+            Parate Execution
+        </option>
+         <option value="AML & KYC Compliance">
+            AML & KYC Compliance
+        </option>
+         <option value="Foreign Exchange Regulations">
+            Foreign Exchange Regulations
+        </option>
+         <option value="Consumer Credit & Microfinance">
+            Consumer Credit & Microfinance
+        </option>
+         <option value="Security & Capital Markets">
+            Security & Capital Markets
+        </option>
+
+    </optgroup>
+
+
+
+    </select>
+
+    <button onclick="loadLawyers()">
+        Search Lawyers
+    </button>
+
+</div>
+
+<div class="lawyer-container" id="lawyerContainer">
+
+</div>
+</div>
+
+<script src="../js/lawyers.js"></script>
+<script src="../js/hamburger.js"></script>
+
+</body>
+</html>

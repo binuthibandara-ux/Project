@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - JusticeHub</title>
+    <link rel="stylesheet" href="../css/appointment.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2 class="logo">JusticeHub</h2>
+        <div class="logo">
+            <img src="../img/logo2.jpeg" alt="Justice Hub">
+        </div>
+        <ul class="menu">
+            <li><a href="adminstyle.html">Dashboard</a></li>
+            <li><a href="ManageUsers.html">Manage Users</a></li>
+            <li><a href="ManageLawyers.html">Manage Lawyers</a></li>
+            <li><a href="Appointment.html" class="active">Appointments</a></li>
+            <li><a href="cases.html">Manage Cases</a></li>
+            <li><a href="upload_documents.html">Upload Case Documents</a></li>
+        </ul>
+        <a href="../php/logout.php" class="logout-btn">Log out</a>
+    </aside>
+
+    <div class="main">
+        <div class="topbar">
+            <h1 class="page-title">Appointment Management</h1>
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+                <div class="orbit">
+                    <span class="sun">☀️</span>
+                    <span class="moon">🌙</span>
+                    <span class="dot"></span>
+                </div>
+            </button>
+        </div>
+
+        <div class="page-container">
+            <div class="top-actions">
+                <input type="text" id="searchInput" placeholder="Search client or lawyer...">
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <button id="searchBtn" class="primary-btn">Search</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Client</th>
+                        <th>Lawyer</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="appointmentModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Appointment Details</h2>
+        <div id="appointmentDetails"></div>
+    </div>
+</div>
+
+<script src="../js/manage_appointments.js"></script>
+</body>
+</html>

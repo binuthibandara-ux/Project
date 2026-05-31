@@ -1,0 +1,272 @@
+:root {
+    --black: #111111;
+    --gold: #C9A24D;
+    --gold-dark: #B08A3C;
+    --white: #ffffff;
+    --gray: #cccccc;
+}
+
+
+*{
+    box-sizing: border-box;
+        
+}
+
+h1 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 200; text-transform: uppercase; }
+h2 { font-family: 'Libre Baskerville', serif; font-size: 26px; font-weight: 200; }
+h3 { font-family: 'Libre Baskerville', serif; font-size: 20px; font-weight: 200; }
+p { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 200; line-height: 1.6; }
+
+
+
+
+body {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    
+    
+}
+
+
+.login-main {
+    background: var(--black);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    flex: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+    padding: 6px 20px;
+    width: 100%;
+    min-height: 100vh;
+    flex-direction: column
+}
+
+
+.login-container {
+    background: linear-gradient(135deg, #2c2c2c 0%, #111111 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    color: var(--white);
+    
+}
+
+.login-container h2 {/* Client login title */
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+
+/*----- Form group-----*/
+
+
+.form-group { /*entire form rec*/
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group label { /*invidual textbox*/
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--white);
+}
+
+.form-group input, .form-group select { /*textbox rec , dropdown list*/
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #F5F5F5;
+    border: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.role-select:invalid {
+    color: #757575; /* Placeholder grey */
+}
+
+
+.role-select option{
+    color: var(--black);
+    background: #ffffff;
+}
+
+/*password*/
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    background: #F5F5F5;
+    border-radius: 6px;
+    padding: 0 10px;
+}
+
+.password-wrapper input {
+    background: transparent;
+    flex: 1;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+/*--buttons and links---*/
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold);
+    border: none;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    background: var(--gold-dark);
+}
+
+
+
+.show-hide {
+    cursor: pointer;
+    color: var(--gold);
+    user-select: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+
+
+/*----- Form helper links----*/
+
+
+.link-group {   
+    text-align: right;
+    font-size: 14px;
+    margin-bottom: 15px;      
+}
+.register-link {
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/*create Account , forgot password*/
+.link-group a,
+.register-link a {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.link-group a:hover,
+.register-link a:hover {
+    color: var(--gold-dark);
+}
+
+
+
+
+
+/* copyright */
+
+.footer-bottom {
+    color: #ffffff;
+    text-align: center;
+    margin-top: 5px;
+    padding-top: 0px;
+    opacity : 0.7;
+    font-size : 12px;
+}
+
+.minimal-footer {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+}
+
+
+
+/* media query*/
+
+/*tablets*/
+@media (max-width: 900px){
+    .login-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 30px;
+    }
+}
+
+/* Large phones*/
+@media (max-width: 600px){
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* phones*/
+@media (max-width: 480px){
+    body {
+        padding: 10px;
+    }    
+
+    .login-container {
+        width: 100%;
+        padding: 30px 20px;
+        border-radius: 0px;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    .login-btn {
+        letter-spacing: 1px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

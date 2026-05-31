@@ -1,0 +1,227 @@
+:root {
+    --black: #111111;
+    --gold: #C9A24D;
+    --gold-dark: #B08A3C;
+    --white: #ffffff;
+    --gray: #cccccc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.top-bar {
+    background: var(--black);
+    text-align: right;
+    padding: 10px 30px;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--gold);
+    padding: 8px 14px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1a1a1a;
+    padding: 15px 40px;
+}
+
+.logo img {
+    height: 45px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+
+.hero {
+    height: 140vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("../img/bg.jpeg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    color: var(--white);
+}
+
+.hero h1 {
+    font-size: 52px;
+}
+
+.hero p {
+    margin: 15px 0;
+    color: var(--gray);
+}
+
+
+.search-box {
+    margin-top: 20px;
+}
+
+.search-box input {
+    padding: 12px;
+    width: 280px;
+    border: none;
+}
+
+.search-box button {
+    padding: 12px 18px;
+    background: var(--gold);
+    border: none;
+    cursor: pointer;
+}
+
+
+.overview {
+    padding: 60px;
+    text-align: center;
+}
+
+.overview h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+
+.services {
+    background: #1a1a1a;
+    padding: 70px 40px;
+    text-align: center;
+}
+
+.services h2 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    color: var(--gray);
+    margin-bottom: 35px;
+}
+
+.carousel {
+    overflow: hidden;
+    max-width: 900px;
+    margin: auto;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+
+.service-card {
+    min-width: 100%;
+    background: var(--black);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    padding: 40px;
+    color: white;
+}
+
+.service-card i {
+    font-size: 45px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+
+.carousel-dots {
+    margin-top: 25px;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 6px;
+    background: #555;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: var(--gold);
+}
+
+
+.why-choose {
+    padding: 60px;
+    text-align: center;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.stat-card {
+    background: var(--black);
+    color: var(--white);
+    padding: 30px;
+    width: 200px;
+    border-radius: 10px;
+}
+
+.stat-card h3 {
+    color: var(--gold);
+    font-size: 32px;
+}
+
+footer {
+    background: #0f0f0f;
+    color: var(--gray);
+    text-align: center;
+    padding: 30px;
+}
+
+.footer-links a {
+    color: var(--gray);
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.social i {
+    margin: 10px;
+    font-size: 20px;
+    color: var(--gold);
+}

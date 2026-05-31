@@ -1,0 +1,331 @@
+:root {
+    --bg-gradient: linear-gradient(180deg, #f7f7f7, #f2f3f5);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text: #111;
+    --text-light: #777;
+    --border: #ddd;
+    --gold: #C9A24D;
+    --gold-dark: #B08A3C;
+    --shadow: rgba(0, 0, 0, 0.08);
+    --thead-bg: #111;
+}
+
+body.dark-mode {
+    --bg-gradient: linear-gradient(180deg, #0f0f10, #161618);
+    --card-bg: rgba(27, 27, 27, 0.95);
+    --text: #f5f5f5;
+    --text-light: #aaaaaa;
+    --border: #2a2a2a;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --thead-bg: #000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text);
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.sidebar {
+    width: 250px;
+    background: linear-gradient(135deg, #111111, #B08A3C);
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.logo-text {
+    text-align: center;
+    color: #000000; 
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+
+.brand-logo, 
+.sidebar .logo-img img {
+    width: 120px !important;    
+    height: 120px !important;         
+    border-radius: 50% !important;   
+    object-fit: cover !important;     
+    border: none !important;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.menu {
+    list-style: none;
+    margin-top: 0px;
+}
+
+.menu li {
+    margin-bottom: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: white;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #C9A24D;
+    color: black;
+    transform: translateX(5px);
+}
+
+.logout-btn {
+    text-decoration: none;
+    background: #C9A24D;
+    color: black;
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+    display: block;
+}
+
+.logout-btn:hover {
+    background: #B08A3C;
+    transform: scale(1.05);
+}
+
+.main {
+    flex: 1;
+    padding: 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.theme-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 162, 77, 0.3);
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: transform 0.2s ease, background 0.4s ease;
+}
+
+.theme-btn:hover { transform: scale(1.05); }
+
+.orbit {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark-mode .orbit { transform: rotate(360deg); }
+
+.sun, .moon {
+    position: absolute;
+    font-size: 18px;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+body:not(.dark-mode) .sun { opacity: 1; transform: scale(1); }
+body:not(.dark-mode) .moon { opacity: 0; transform: scale(0.2) rotate(-45deg); }
+body.dark-mode .sun { opacity: 0; transform: scale(0.2) rotate(45deg); }
+body.dark-mode .moon { opacity: 1; transform: scale(1); }
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 0 8px var(--gold);
+}
+
+.page-container {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 12px 35px var(--shadow);
+    backdrop-filter: blur(10px);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.top-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.top-actions input,
+.top-actions select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.top-actions input:focus,
+.top-actions select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,162,77,0.15);
+}
+
+.primary-btn {
+    background: var(--gold);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    color: black;
+}
+
+.primary-btn:hover {
+    background: var(--gold-dark);
+    transform: translateY(-1px);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.admin-table thead {
+    background: var(--thead-bg);
+    color: white;
+}
+
+.admin-table th, 
+.admin-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.4s ease;
+}
+
+.admin-table tr {
+    transition: background 0.2s ease;
+}
+
+.admin-table tr:hover {
+    background: rgba(201, 162, 77, 0.04);
+}
+
+
+.action-btn {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 5px;
+    transition: 0.2s ease;
+    font-size: 13px;
+}
+
+.action-btn:hover {
+    transform: translateY(-1px);
+}
+
+.action-btn.view {
+    background: #3b82f6;
+    color: white;
+}
+
+.action-btn.edit {
+    background: #C9A24D;
+    color: black;
+}
+
+.action-btn.edit:hover {
+    background: var(--gold-dark);
+}
+
+.badge-status {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-status.status-open {
+    background: #f59e0b;
+    color: white;
+}
+
+.badge-status.status-progress {
+    background: #3b82f6;
+    color: white;
+}
+
+.badge-status.status-closed {
+    background: #10b981;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; }
+    .main { padding: 20px; }
+    .top-actions { flex-direction: column; }
+}

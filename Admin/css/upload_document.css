@@ -1,0 +1,317 @@
+:root {
+    --bg-gradient: linear-gradient(180deg, #f7f7f7, #f2f3f5);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text: #111;
+    --text-light: #777;
+    --border: #ddd;
+    --gold: #C9A24D;
+    --gold-dark: #B08A3C;
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+body.dark-mode {
+    --bg-gradient: linear-gradient(180deg, #0f0f10, #161618);
+    --card-bg: rgba(27, 27, 27, 0.95);
+    --text: #f5f5f5;
+    --text-light: #aaaaaa;
+    --border: #2a2a2a;
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text);
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ==========================================================================
+   LAYOUT STRUCTURE MATRIX
+   ========================================================================== */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   SIDEBAR & BRAND COMPONENTS 
+   ========================================================================== */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(135deg, #111111, #B08A3C);
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.logo-text {
+    text-align: center;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+/* Circular Logo Element Settings - Gold rim staying removed */
+.brand-logo, 
+.sidebar .logo-img img {
+    width: 120px !important;    
+    height: 120px !important;         
+    border-radius: 50% !important;   
+    object-fit: cover !important;     
+    border: none !important;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.menu {
+    list-style: none;
+    margin-top: 0px;
+}
+
+.menu li {
+    margin-bottom: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: white;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #C9A24D;
+    color: black;
+    transform: translateX(5px);
+}
+
+.logout-btn {
+    text-decoration: none;
+    background: #C9A24D;
+    color: black;
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+    display: block;
+}
+
+.logout-btn:hover {
+    background: #B08A3C;
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   WORKSPACE CONTENT HEADER
+   ========================================================================== */
+.main {
+    flex: 1;
+    padding: 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* THEME SWITCHER TOGGLE LAYOUTS */
+.theme-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 162, 77, 0.3);
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: transform 0.2s ease, background 0.4s ease;
+}
+
+.theme-btn:hover { transform: scale(1.05); }
+
+.orbit {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark-mode .orbit { transform: rotate(360deg); }
+
+.sun, .moon {
+    position: absolute;
+    font-size: 18px;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+body:not(.dark-mode) .sun { opacity: 1; transform: scale(1); }
+body:not(.dark-mode) .moon { opacity: 0; transform: scale(0.2) rotate(-45deg); }
+body.dark-mode .sun { opacity: 0; transform: scale(0.2) rotate(45deg); }
+body.dark-mode .moon { opacity: 1; transform: scale(1); }
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 0 8px var(--gold);
+}
+
+/* CONTAINER MODULE WRAPPER */
+.page-container {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 12px 35px var(--shadow);
+    backdrop-filter: blur(10px);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================================================================
+   UPLOAD FORM PANEL UI
+   ========================================================================== */
+.upload-box {
+    width: 480px;
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px var(--shadow);
+    animation: fadeIn 0.4s ease;
+    border: 1px solid var(--border);
+}
+
+.upload-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.upload-box input,
+.upload-box select,
+.upload-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+    background: transparent;
+    color: var(--text);
+    outline: none;
+}
+
+.upload-box input:focus,
+.upload-box select:focus,
+.upload-box textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,162,77,0.15);
+}
+
+.upload-box textarea {
+    resize: none;
+    height: 100px;
+}
+
+.upload-box select option {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+body.dark-mode .upload-box select option {
+    background-color: #1b1b1b; 
+    color: #f5f5f5;          
+}
+
+.upload-box .file-wrapper {
+    margin-bottom: 20px;
+}
+
+.upload-box input[type="file"] {
+    border: 1px dashed var(--border);
+    cursor: pointer;
+    background: rgba(201,162,77,0.02);
+}
+
+.upload-box button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: var(--gold);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    color: black;
+}
+
+.upload-box button[type="submit"]:hover {
+    background: var(--gold-dark);
+    transform: translateY(-1px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; }
+    .main { padding: 20px; }
+    .upload-box { width: 100%; padding: 20px; }
+}

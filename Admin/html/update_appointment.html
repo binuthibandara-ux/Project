@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Appointment - JusticeHub</title>
+    <link rel="stylesheet" href="../css/update_appointment.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2 class="logo">JusticeHub</h2>
+        <ul class="menu">
+            <li><a href="Appointment.html">Back to List</a></li>
+        </ul>
+    </aside>
+
+    <div class="main">
+        <div class="page-container">
+            <h2>Update Appointment</h2>
+            
+            <form id="updateForm" class="edit-form">
+                <input type="hidden" id="appointment_id" name="appointment_id">
+
+                <label>Client Name</label>
+                <input type="text" id="client_name" name="client_name" readonly style="opacity: 0.6; cursor: not-allowed;">
+
+                <label>Lawyer Name</label>
+                <input type="text" id="lawyer_name" name="lawyer_name" readonly style="opacity: 0.6; cursor: not-allowed;">
+
+                <label>Appointment Date & Time</label>
+                <input type="datetime-local" id="appointment_date" name="appointment_date" required>
+
+                <label>Status</label>
+                <select id="status" name="status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <button type="submit" class="primary-btn">Save Premium Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="../js/update_appointment.js"></script>
+</body>
+</html>

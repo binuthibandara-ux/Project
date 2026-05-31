@@ -1,0 +1,97 @@
+<!-- html/appointments.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Hub - Appointment Management</title>
+    <!-- Core UI Asset Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/appointments.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SEPARATED NAVIGATION SIDEBAR MOUNT OBJECT -->
+        <div id="navigation-sidebar-container"></div>
+
+        <!-- MAIN VIEWPORT STAGE -->
+        <main class="main-viewport">
+
+            <!-- Global Component Workspace Layout Header -->
+            <header class="top-header">
+                <div class="title-context">
+                    <h1>Appointments</h1>
+                </div>
+                <!-- INJECTS MODAL, NOTIFICATIONS AND LIGHT TOGLE FROM PREVIOUS FIXES -->
+                <div id="global-header-actions-mount"></div>
+            </header>
+
+            <!-- Page Specific Context Banner Deck -->
+            <div class="page-context-banner">
+                <h2>Appointment Management</h2>
+                <p>Manage your client appointments and requests</p>
+            </div>
+
+            <!-- Filter Status Tab Bar Strip and Search Box -->
+            <section class="control-filter-panel">
+                <div class="filter-tab-group">
+                    <button class="filter-badge-btn active" data-status="all">All (<span
+                            id="count-all">0</span>)</button>
+                    <button class="filter-badge-btn" data-status="pending">Pending (<span
+                            id="count-pending">0</span>)</button>
+                    <button class="filter-badge-btn" data-status="approved">Approved (<span
+                            id="count-approved">0</span>)</button>
+                    <button class="filter-badge-btn" data-status="cancelled">Cancelled (<span
+                            id="count-cancelled">0</span>)</button>
+                    <button class="filter-badge-btn" data-status="completed">Completed (<span
+                            id="count-completed">0</span>)</button>
+                </div>
+                <div class="search-input-wrapper">
+                    <input type="text" id="appointment-search-field" placeholder="Search appointments...">
+                </div>
+            </section>
+
+            <!-- Primary Data Presentation Layout Card Container -->
+            <section class="appointments-data-panel">
+                <div class="panel-card-header">
+                    <h3><i class="fa-regular fa-calendar-days"></i> <span id="current-table-title">All
+                            Appointments</span></h3>
+                </div>
+
+                <div class="appointments-table-container">
+                    <!-- Dynamic Grid Row Table Structure -->
+                    <div class="table-header-grid">
+                        <div class="col-id">ID</div>
+                        <div class="col-client">CLIENT INFORMATION</div>
+                        <div class="col-date">APPOINTMENT DATE</div>
+                        <div class="col-status">STATUS</div>
+                        <div class="col-requested">REQUESTED ON</div>
+                        <div class="col-actions">ACTIONS</div>
+                    </div>
+
+                    <!-- Dynamic Row Item Feeds Mount Target Wrapper -->
+                    <div id="appointments-rows-feed" class="table-body-rows">
+                        <div class="placeholder-loading-state">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Syncing appointment records logs...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Core App Execution Module Layer Scripts Linkages -->
+    <script src="../js/navigation.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/appointments.js"></script>
+</body>
+
+</html>

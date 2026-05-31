@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Case Status - JusticeHub</title>
+    <link rel="stylesheet" href="../css/update_appointment.css"> </head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2 class="logo">JusticeHub</h2>
+        <ul class="menu">
+            <li><a href="cases.html">Back to Cases</a></li>
+        </ul>
+    </aside>
+
+    <div class="main">
+        <div class="page-container">
+            <h2>Update Case Status</h2>
+            
+            <form id="updateCaseForm" class="edit-form" autocomplete="off">
+                <input type="hidden" id="case_id" name="case_id">
+
+                <label>Client Name</label>
+                <input type="text" id="client_name" disabled style="opacity: 0.6;">
+
+                <label>Lawyer Name</label>
+                <input type="text" id="lawyer_name" disabled style="opacity: 0.6;">
+
+                <label>Case Type</label>
+                <input type="text" id="case_type" disabled style="opacity: 0.6;">
+
+                <label>Case Status</label>
+                <select id="status" name="status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <button type="submit" class="primary-btn">Save Case Mutations</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="../js/update_case.js"></script>
+</body>
+</html>

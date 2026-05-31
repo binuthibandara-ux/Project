@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@300;400&family=Libre+Baskerville:wght@400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/appointment_booking.css">
+
+</head>
+<body>
+
+<main class="appointment-main">   
+
+<div class="booking-container">
+    <h2>Appointment Booking</h2>
+
+    <form id="bookingForm" autocomplete="off">
+
+        
+        <div class="form-frames-wrapper">
+
+    <fieldset class="personal-frame">
+    <legend>Personal Details</legend>
+
+<!-----------1-------------->    
+    <div class="form-row">
+    <div class="form-group">
+        <label for="first_name">First Name</label>
+        <input type="text" id="first_name" autocomplete="given-name"> 
+    </div>
+
+    <div class="form-group">
+        <label for="last_name">Last Name</label>
+        <input type="text" id="last_name" autocomplete="family-name">
+    </div>
+    </div>
+
+<!-----------2-------------->    
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="mobile_no">Phone Number</label>
+            <input type="tel" id="mobile_no" autocomplete="tel" >
+        </div>
+        <div class="form-group">
+            <label for="nic">NIC</label>
+            <input type="text" id="nic" autocomplete="national-identity">
+        </div>
+    </div>
+
+<!-----------3-------------->     
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email">
+        </div>
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" autocomplete="street-address">
+        </div>
+    </div>
+
+</fieldset>
+    
+
+<!-------------------------> 
+
+        <!----Booking Details----><!----does this booking details need to start with another div class similar to <div class="form-flex-container" or not? --->
+        
+        
+        <fieldset class="booking-frame">
+            <legend>Booking Details</legend>
+
+<!-----------4-------------->
+<div class="form-row"> 
+            <div class="form-group">
+                <label for="service">Service</label>
+                <select id="service_id" required>
+                    <option value="" disabled selected hidden>Choose service</option>
+                </select>
+            </div>
+</div>
+
+<!-----------5-------------->             
+<div class="form-row">
+            <div class="form-group">
+                <label for="province">Province</label>
+                <select id="province" required>
+                    <option value="" disabled selected hidden>Choose Province</option>
+                </select>
+            </div>
+</div>
+<!-----------6-------------->             
+
+<div class="form-row">
+    <div class="form-group">
+        <label for="lawyer">Lawyer</label>
+        <select id="lawyer_id" required>
+            <option value="" disabled selected hidden>Choose Lawyer</option>
+           
+         </select>
+     </div>
+</div>
+
+<!-----------7--------------> 
+<div class="form-row">
+            <div class="form-group">
+                <label for="district">District</label>
+                <select id="district" required>
+                    <option value="" disabled selected hidden>Choose District</option>
+                </select>
+            </div>
+</div>
+
+<!-----------8-------------->             
+<div class="form-row">
+            <div class="form-group">
+                <label for="court">Court</label>
+                <select id="court_id" required>
+                    <option value="" disabled selected hidden>Choose Court</option>
+                </select>
+            </div>
+</div>
+
+<!-----------9--------------> 
+<div class="form-row">
+            <div class="form-group">
+                <label for="date">Available Date</label>
+                <select id="appointment_date" required>
+                    <option value="" disabled selected hidden>Choose Date</option>
+                </select>
+            </div>
+</div>
+
+<!-----------10--------------> 
+<div class="form-row">
+            <div class="form-group">
+                <label for="fee">Consultation Fee</label>
+                <input type="text" id="consultation_fee" readonly>
+            </div>
+        </div>
+    </fieldset>
+
+</div>
+<!------------------------->        
+        <div class="checkbox-group">
+            <input type="checkbox" id="agree" required>
+            <label for="agree">I agree and confirm that the above information is correct</label>
+        </div>
+
+        <div class="button-group">
+            <button type="button" id="cancelBtn"  class="cancel-button" >Cancel</button>
+            <button type="submit" id="confirmBtn"  class="confirm-button" disabled>Confirm Booking</button>
+        </div>
+
+    </form>
+    
+</div>
+
+
+
+
+<footer class="minimal-footer">
+    <div class="footer-bottom">
+        <p>© 2026 Justice Hub. All Rights Reserved</p>
+    </div>
+</footer>
+
+
+
+</main>
+
+
+
+
+<script src="../js/appointment_booking.js"></script>
+</body>
+</html>

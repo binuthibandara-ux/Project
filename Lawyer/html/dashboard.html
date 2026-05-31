@@ -1,0 +1,127 @@
+<!-- html/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Hub - Lawyer Dashboard</title>
+    <!-- Core UI Asset Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/header.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SEPARATED NAVIGATION SIDEBAR MOUNT OBJECT -->
+        <div id="navigation-sidebar-container"></div>
+
+        <!-- MAIN DASHBOARD WINDOW VIEW AREA -->
+        <main class="main-viewport">
+
+            <!-- Workspace Layout Content Header Widget -->
+            <header class="top-header">
+                <div class="title-context">
+                    <h1>Dashboard</h1>
+                    <div class="greeting-row">Welcome back, <span id="lawyer-greeting">...</span>!</div>
+                    <p class="subtitle">Here's what's happening with your practice today</p>
+                </div>
+
+                <!-- THIS CLEAN DIV INJECTS ALL THREE LOGS AUTOMATICALLY ON EVERY PAGE -->
+                <div id="global-header-actions-mount"></div>
+            </header>
+
+            <!-- Counter Cards Metrics Deck Layout Grid Row -->
+            <section class="metrics-section">
+                <div class="metric-card card-amber">
+                    <div class="m-data">
+                        <h3>TOTAL APPOINTMENTS</h3>
+                        <p id="total-appointments">0</p>
+                    </div>
+                    <div class="m-icon"><i class="fa-regular fa-calendar"></i></div>
+                </div>
+                <div class="metric-card card-gold">
+                    <div class="m-data">
+                        <h3>PENDING REQUESTS</h3>
+                        <p id="pending-requests">0</p>
+                    </div>
+                    <div class="m-icon"><i class="fa-regular fa-clock"></i></div>
+                </div>
+                <div class="metric-card card-emerald">
+                    <div class="m-data">
+                        <h3>ACTIVE CASES</h3>
+                        <p id="active-cases">0</p>
+                    </div>
+                    <div class="m-icon"><i class="fa-solid fa-briefcase"></i></div>
+                </div>
+                <div class="metric-card card-crimson">
+                    <div class="m-data">
+                        <h3>NOTIFICATIONS</h3>
+                        <p id="notification-count">0</p>
+                    </div>
+                    <div class="m-icon"><i class="fa-regular fa-bell"></i></div>
+                </div>
+            </section>
+
+            <!-- Main Workdesk Data Flow Split Window panels row -->
+            <section class="split-content-row">
+                <div class="content-panel panel-table">
+                    <div class="panel-head">
+                        <h2>Recent Appointment Requests</h2>
+                        <button class="view-all-btn" id="view-all-appointments">View All</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>CLIENT</th>
+                                    <th>LAWYER</th>
+                                    <th>SERVICE</th>
+                                    <th>COURT</th>
+                                    <th>DATE</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointments-tbody">
+                                <tr>
+                                    <td colspan="6" class="placeholder-text">Syncing database data log metrics...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-panel panel-feed">
+                    <div class="panel-head">
+                        <h2>Recent Notifications</h2>
+                        <button class="view-all-btn" id="view-all-notifications">View All</button>
+                    </div>
+                    <div class="feed-list" id="notifications-feed">
+                        <p class="placeholder-text">Syncing alert streams log tracks...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="act-btn btn-outline-gold" onclick="location.href='appointments.html'"><i class="fa-regular fa-calendar"></i> View Appointments</button>
+                    <button class="act-btn btn-teal" onclick="location.href='documents.html'"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Document</button>
+                    <button class="act-btn btn-grey" onclick="document.querySelector('.global-profile-trigger').click()"><i class="fa-regular fa-user"></i> Edit Profile</button>
+                    <button class="act-btn btn-solid-gold" onclick="location.href='cases.html'"><i class="fa-solid fa-suitcase"></i> My Cases</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../js/navigation.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User</title>
+    <link rel="stylesheet" href="../css/edit_user.css">
+</head>
+<body>
+
+<div class="page-container">
+
+    <h2>Edit User</h2>
+
+    <form action="../php/update_user.php" method="POST" class="edit-form">
+
+        <input type="hidden" name="user_id" id="user_id">
+
+        <label>Name</label>
+        <input type="text" name="user_name" id="user_name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" id="email" required>
+
+        <label>Role</label>
+        <select name="role" id="role">
+            <option value="Client">Client</option>
+            <option value="Lawyer">Lawyer</option>
+        </select>
+
+        <button type="submit" class="primary-btn">Update User</button>
+
+    </form>
+
+</div>
+
+<script src="../js/edit_user.js"></script>
+
+</body>
+</html>

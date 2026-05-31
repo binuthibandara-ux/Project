@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Client Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@300;400&family=Libre+Baskerville:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/client_register.css">
+</head>
+<body>
+
+    
+<main class="register-main">    
+
+
+<div class="register-container">
+    <h2>Client Registration</h2>
+
+
+
+    <form id="registerForm">
+
+<!-----------1------------->
+
+    <div class="form-row">          
+
+    <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input type="text" id="first_name" required>
+
+    </div>
+
+
+
+    <div class="form-group">
+        <label for="lastName">Last Name</label>
+        <input type="text" id="last_name" required>
+    </div>
+
+    </div>
+
+<!-----------2------------->
+
+    <div class="form-row">      
+        <div class="form-group">
+            <label for="nic">NIC Number</label>
+            <input type="text" id="nic" placeholder="e.g. 199012345678" maxlength="12" required>
+        </div>
+
+
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+        </div>
+    </div>
+
+
+
+<!-----------3------------->
+
+    <div class="form-row">      
+        <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" required>
+        </div>
+
+       
+
+        <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" required>
+                <option value=""disabled selected hidden>Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+        </div>
+
+    </div>    
+
+<!-----------4------------->
+
+    <div class="form-group">
+        <label for="address">Current Address</label>
+        <input type="text" id="address" required>
+
+    </div>
+
+<!-----------5------------->
+
+    <div class="form-group">
+        <label for="permanentAddress">Permanent Address</label>
+        <input type="text" id="permanent_address" required>
+    </div>
+
+<!-----------6------------->
+
+    <div class="form-row">        
+
+        <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile_no" required>
+
+        </div>
+
+
+
+        <div class="form-group">
+
+            <label for="occupation">Occupation</label>
+
+            <input type="text" id="occupation">
+
+        </div>
+
+    </div>
+
+<!-----------7------------->
+
+    <div class="form-row">                            
+
+        <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="user_name" required>
+
+    </div>
+    </div>
+
+<!------------8------------>
+
+    <div class="form-row">      
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirm_password" required>
+        </div>
+
+    </div>
+
+<!------------9------------>
+
+    <div class="checkbox-group">
+        <input type="checkbox" id="agree" required>
+        <label for="agree">I agree and confirm that the above information is correct</label>
+
+    </div>
+
+
+
+    <div style="text-align: center;">
+        <button type="submit" class="register-btn">Register</button>
+    </div>
+
+</form>
+
+</div>
+
+<footer class="minimal-footer">
+    <div class="footer-bottom">
+        <p>© 2026 Justice Hub. All Rights Reserved</p>
+    </div>
+</footer>
+
+</main>
+
+<script src="../js/client_register_script.js"></script>
+
+</body>
+
+</html>

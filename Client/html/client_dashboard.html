@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Client Dashboard - Justice Hub</title>
+    <link rel="stylesheet" href="../css/client.css">
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="../img/logo1.jpeg" alt="Logo" class="logo">
+            <h2>Justice Hub</h2>
+        </div>
+
+        <ul class="menu">
+            <li data-section="home" class="active">
+                <img src="../img/home.png" class="menu-icons"> 
+                Dashboard</li>
+            <li data-section="cases">
+                <img src="../img/casetracking.png" class="menu-icons">
+                Case Tracking</li>
+            <li data-section="documents">
+                <img src="../img/upload.png" class="menu-icons">
+                Document Upload</li>
+            <li id="logoutBtn">
+                <img src="../img/logout.png" class="menu-icons">
+                Logout</li>
+        </ul>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- Top Header Bar -->
+        <div class="top-bar">
+            <h1 id="welcomeMessage">Welcome,  </h1>
+             <div class="top-icons">
+          <button class="quick-book-btn" onclick="window.location.href='appointment_booking.html'">
+    + Book Appointment
+</button>
+        <!-- Notification -->
+        <!-- <div class="notification">
+           */ <img src="../img/notification.png" id="notificationIcon" class="top-icon">
+            <div id="notificationBox" class="notification-box hidden">
+                <p id="loginTime"></p>
+                <p id="loginDate"></p>
+            </div>
+       </div> -->
+       <div class="notification">
+    <img src="../img/notification.png" id="notificationIcon" class="top-icon">
+
+    <div id="notificationBox" class="notification-box hidden">
+        <h4>Notifications</h4>
+        <ul id="notificationList"></ul>
+    </div>
+</div>
+<div class="profile-dropdown">
+        <img src="../img/user.png" id="profileIcon" class="top-icon profile-icon">
+        <div id="profileMenu" class="notification-box hidden">
+            <p id="profileName">Client Name</p>
+            <button id="viewProfileBtnMenu">View Profile</button>
+            <button id="editProfileBtnMenu">Edit Profile</button>
+ 
+            
+        </div>
+    </div>
+       
+        <img src="../img/lightandlightmode.png" id="themeToggle" class="top-icon">
+    </div>
+        </div>
+
+        <!-- ========= HOME SECTION ========= -->
+        <section id="home" class="section active">
+            <div class="stats">
+                <div class="card">
+                    <h3>Total Appointments</h3>
+                    <p id="totalAppointments">0</p>
+                </div>
+                <div class="card">
+                    <h3>Active Cases</h3>
+                    <p id="activeCases">0</p>
+                </div>
+                <div class="card">
+                    <h3>Pending Appointments</h3>
+                    <p id="pendingAppointments">0</p>
+                </div>
+            </div>
+        </section>
+
+       
+
+        <!-- ========= APPOINTMENT SECTION ========= -->
+        <!--section id="appointment" class="section">
+            <h2><a href="appointment_booking.html"></a></h2>
+           
+        </section-->
+
+        <!-- ========= CASE TRACKING SECTION ========= -->
+      <section id="cases" class="section">
+
+    <h2>My Cases</h2>
+
+    <table class="case-table">
+    <thead>
+        <tr>
+            <th>Case ID</th>
+            <th>Case Status</th>
+            <th>Created Date Time</th>
+            <th>Court Name</th>
+            <th>Lawyer Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody id="caseTableBody">
+    </tbody>
+
+</table>
+
+
+    
+</section>
+
+        <!-- ========= DOCUMENT SECTION ========= -->
+        <section id="documents" class="section">
+            <h2>Upload Documents</h2>
+            
+            <!-- Selected Case Display -->
+            <div id="selectedCaseDisplay" class="selected-case-info hidden">
+                <div class="case-info-box">
+                    <h3>Selected Case</h3>
+                    <p><strong>Case ID:</strong> <span id="displayCaseId"></span></p>
+                    <p><strong>Case Description:</strong> <span id="displayCaseDesc"></span></p>
+                    <p><strong>Lawyer:</strong> <span id="displayCaseLawyer"></span></p>
+                    <p><strong>Court:</strong> <span id="displayCaseCourt"></span></p>
+                    <p><strong>Status:</strong> <span id="displayCaseStatus"></span></p>
+                    <button id="changeCaseBtn" type="button">Change Case</button>
+                </div>
+            </div>
+
+            <!-- No Case Selected Message -->
+            <div id="noCaseMessage" class="no-case-message">
+                <p>⚠️ Please select a case to upload documents:</p>
+                <select id="caseSelector" class="case-selector">
+                    <option value="">-- Select a Case --</option>
+                </select>
+            </div>
+   
+            <div class="upload-area" id="uploadFormArea">
+                <input type="file" id="documentFile" name="document">
+                <input type="hidden" id="selectedCaseId">
+                <select id="documentType" class="document-type">
+                 <option value="">Select Document Type</option>
+    <option>Evidence</option>
+    <option>Affidavit</option>
+    <option>Agreement</option>
+    <option>Court Order</option>
+    <option>Other</option>
+</select>
+                <button id="uploadBtn">Upload Document</button>
+            </div>
+            <h3>Uploaded Documents</h3>
+            <div id="documentList" class="document-list"></div>
+        
+</div>
+        </section>
+
+    </main>
+</div>
+ <!-- ========= PROFILE SECTION ========= -->
+    
+          <!-- VIEW PROFILE MODAL -->
+<div id="viewProfileModal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <img src="../img/user.png"
+         class="profile-avatar"
+         id="profileAvatar">
+        <h2>Your Profile</h2>
+
+        <p><strong>Full Name:</strong> <span id="fullName"></span></p>
+        <p><strong>Email:</strong> <span id="email"></span></p>
+        <p><strong>Phone:</strong> <span id="phone"></span></p>
+        <p><strong>NIC:</strong> <span id="nic"></span></p>
+        <p><strong>Address:</strong> <span id="address"></span></p>
+        <div class="danger-zone">
+    <h3>Danger Zone</h3>
+    <p>Deleting your account will permanently remove all your personal data.</p>
+    <button id="deleteAccountBtn" class="delete-account-btn">
+        Delete My Account
+    </button>
+</div>
+    </div>
+</div>
+<!-- EDIT PROFILE MODAL -->
+<div id="editProfileModal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Edit Profile</h2>
+
+        <input type="text" id="editName">
+        <input type="email" id="editEmail">
+        <input type="text" id="editPhone">
+        <input type="text" id="editAddress">
+
+        <button id="saveProfileBtn">Save Changes</button>
+    </div>
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <p>© 2026 Justice Hub | All Rights Reserved</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../js/client.js"></script>
+
+</body>
+</html>

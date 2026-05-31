@@ -1,0 +1,494 @@
+/* ================= ROOT COLORS ================= */
+
+:root{
+    --black:#111111;
+    --gold:#C9A24D;
+    --gold-dark:#B08A3C;
+    --white:#ffffff;
+    --gray:#cccccc;
+
+    --surface-main:#161616;
+    --surface-card:#1c1c1c;
+
+    --brand-primary:#C9A24D;
+    --heading-color:#ffffff;
+    --body-color:#d6d6d6;
+    --text-muted:#9e9e9e;
+
+    --bg-btn-hover:#222222;
+    --bg-cta-gold:#C9A24D;
+    --clr-black:#111111;
+    --clr-white:#ffffff;
+}
+
+/* ================= BODY ================= */
+
+body{
+    margin:0;
+    padding:0;
+    font-family:'Inter',sans-serif;
+    background:var(--black);
+    color:var(--white);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+
+    background:rgba(10,10,10,0.92);
+    backdrop-filter:blur(10px);
+
+    border-bottom:1px solid rgba(201,162,77,0.15);
+}
+
+.header-container{
+    max-width:1400px;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 40px;
+}
+
+/* ================= BRANDING ================= */
+
+.branding{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.branding img{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    object-fit:cover;
+
+    border:2px solid var(--gold);
+}
+
+.brand-name h2{
+    margin:0;
+    color:var(--gold);
+
+    font-size:28px;
+    letter-spacing:1px;
+}
+
+/* ================= MENU ================= */
+
+.menu-group{
+    display:flex;
+    align-items:center;
+    gap:35px;
+}
+
+.menu-group a{
+    text-decoration:none;
+    color:var(--body-color);
+
+    font-size:15px;
+    letter-spacing:0.5px;
+
+    position:relative;
+    transition:0.3s ease;
+}
+
+.menu-group a::after{
+    content:"";
+    position:absolute;
+
+    left:0;
+    bottom:-8px;
+
+    width:0%;
+    height:2px;
+
+    background:var(--gold);
+
+    transition:0.3s;
+}
+
+.menu-group a:hover::after,
+.menu-group a.active::after{
+    width:100%;
+}
+
+.menu-group a:hover,
+.menu-group a.active{
+    color:var(--gold);
+}
+
+/* ================= BUTTONS ================= */
+
+.header-controls{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.button-group{
+    display:flex;
+    gap:12px;
+}
+
+.btn-black{
+    padding:10px 18px;
+    border-radius:6px;
+
+    border:1px solid var(--gold);
+
+    color:var(--white);
+    text-decoration:none;
+
+    transition:0.3s;
+}
+
+.btn-black:hover{
+    background:var(--gold);
+    color:var(--black);
+}
+
+.btn-gold{
+    padding:10px 18px;
+    border-radius:6px;
+
+    background:var(--gold);
+    color:var(--black);
+
+    font-weight:bold;
+    text-decoration:none;
+
+    transition:0.3s;
+}
+
+.btn-gold:hover{
+    background:var(--gold-dark);
+}
+
+/* ================= HAMBURGER ================= */
+
+.hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+}
+
+.hamburger span{
+    width:28px;
+    height:3px;
+    border-radius:5px;
+
+    background:var(--gold);
+}
+
+/* ================= LAWYER PAGE ================= */
+
+.lawyer-page{
+    padding:170px 40px 80px;
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(201,162,77,0.12),
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(201,162,77,0.08),
+    transparent 30%),
+
+    #111111;
+}
+
+/* ================= PAGE TITLE ================= */
+
+.page-title{
+    text-align:center;
+    margin-bottom:20px;
+
+    font-size:55px;
+    color:var(--gold);
+
+    letter-spacing:2px;
+}
+
+.page-subtitle{
+    text-align:center;
+    color:var(--text-muted);
+
+    max-width:700px;
+    margin:0 auto 60px;
+
+    line-height:1.8;
+}
+
+/* ================= FILTER BOX ================= */
+
+/* ================= FILTER SECTION ================= */
+
+.filter-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+
+    max-width:800px;
+    margin:0 auto 60px;
+
+    flex-wrap:wrap;
+}
+
+/* Dropdown */
+
+.filter-box select{
+    flex:1;
+    min-width:280px;
+
+    padding:15px 18px;
+
+    background:#1c1c1c;
+    color:#ffffff;
+
+    border:1px solid rgba(201,162,77,0.4);
+    border-radius:10px;
+
+    outline:none;
+    font-size:15px;
+
+    appearance:none;
+}
+
+/* Focus Effect */
+
+.filter-box select:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 10px rgba(201,162,77,0.3);
+}
+
+/* Search Button */
+
+.filter-box button{
+    padding:15px 28px;
+
+    border:none;
+    border-radius:10px;
+
+    background:var(--gold);
+    color:var(--black);
+
+    font-weight:600;
+    font-size:15px;
+
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+/* Hover */
+
+.filter-box button:hover{
+    background:var(--gold-dark);
+    transform:translateY(-2px);
+}
+
+/* ================= LAWYER CONTAINER ================= */
+
+.lawyer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:30px;
+
+    max-width:1400px;
+    margin:auto;
+}
+
+/* ================= LAWYER CARD ================= */
+
+.lawyer-card{
+    position:relative;
+
+    padding:35px 30px;
+
+    overflow:hidden;
+
+    border:2px solid;
+
+    border-image-source:
+    linear-gradient(
+        135deg,
+        rgba(212,175,55,0.5),
+        rgba(212,175,55,0) 70%
+    );
+
+    border-image-slice:1;
+
+    background:
+    radial-gradient(
+        circle at top left,
+        rgba(212,175,55,0.15),
+        rgba(28,28,28,1) 60%
+    );
+
+    box-shadow:
+    0 15px 30px rgba(0,0,0,0.5);
+
+    transition:0.4s ease;
+}
+
+.lawyer-card:hover{
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 25px 40px rgba(0,0,0,0.7),
+    0 0 20px rgba(201,162,77,0.08);
+
+    border-image-source:
+    linear-gradient(
+        135deg,
+        rgba(212,175,55,1),
+        rgba(212,175,55,0.2) 80%
+    );
+}
+
+/* ================= PROFILE IMAGE ================= */
+
+.profile{
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+    object-fit:cover;
+
+    display:block;
+    margin:auto auto 25px;
+
+    border:3px solid var(--gold);
+
+    transition:0.3s;
+}
+
+.lawyer-card:hover .profile{
+    transform:scale(1.05);
+
+    box-shadow:0 0 20px rgba(201,162,77,0.5);
+}
+
+/* ================= CARD TEXT ================= */
+
+.lawyer-card h2{
+    text-align:center;
+
+    margin-bottom:25px;
+
+    color:var(--gold);
+
+    font-size:26px;
+}
+
+.lawyer-card p{
+    color:var(--body-color);
+
+    line-height:1.9;
+    font-size:15px;
+
+    margin:8px 0;
+}
+
+.lawyer-card b{
+    color:var(--white);
+}
+
+h1{
+    text-align:center;
+    font-size:55px;
+    color:var(--gold);
+    margin-bottom:20px;
+    letter-spacing:2px;
+    font-family:'Cormorant Garamond', serif;
+}
+
+.filter-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+
+    max-width:800px;
+    margin:0 auto 60px;
+
+    flex-wrap:wrap;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .header-container{
+        padding:15px 20px;
+    }
+
+    .button-group{
+        display:none;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+
+    .menu-group{
+        position:absolute;
+        top:100%;
+        left:0;
+
+        width:100%;
+
+        background:#1a1a1a;
+
+        flex-direction:column;
+        align-items:flex-start;
+
+        padding:20px;
+
+        display:none;
+    }
+
+    .menu-group.active{
+        display:flex;
+    }
+
+    .page-title{
+        font-size:40px;
+    }
+
+    .lawyer-page{
+        padding:150px 20px 60px;
+    }
+}
+
+@media(max-width:768px){
+
+    .filter-box{
+        flex-direction:column;
+    }
+
+    .filter-box select,
+    .filter-box button{
+        width:100%;
+    }
+
+    .lawyer-container{
+        grid-template-columns:1fr;
+    }
+
+    .page-title{
+        font-size:34px;
+    }
+}

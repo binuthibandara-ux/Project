@@ -1,0 +1,295 @@
+/* css/appointments.css */
+
+/* Page Context Banner Styling Rules */
+.page-context-banner {
+    margin-bottom: 1.5rem;
+}
+.page-context-banner h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 6px 0;
+}
+.page-context-banner p {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    margin: 0;
+}
+
+/* Filter Strip & Search Deck Row Grid */
+.control-filter-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    gap: 1.5rem;
+}
+
+.filter-tab-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-badge-btn {
+    background: transparent;
+    border: 1px solid #cca43b; /* Gold Outline */
+    color: #cca43b;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-badge-btn:hover,
+.filter-badge-btn.active {
+    background: #cca43b;
+    color: #111111;
+    font-weight: 600;
+}
+
+.search-input-wrapper {
+    max-width: 300px;
+    width: 100%;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    background: #202020;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 9px 14px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input-wrapper input:focus {
+    border-color: #cca43b;
+}
+
+/* Master Grid View Deck Card Styles */
+.appointments-data-panel {
+    background: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+body.light-mode .appointments-data-panel {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.panel-card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: #1c1c1c;
+}
+
+body.light-mode .panel-card-header {
+    background: #f9fafb;
+    border-bottom-color: #e5e7eb;
+}
+
+body.light-mode .panel-card-header h3 {
+    color: #111827;
+}
+
+.panel-card-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Custom Grid Rows Framework Distribution System */
+.table-header-grid, 
+.appointment-row-item {
+    display: grid;
+    grid-template-columns: 60px minmax(280px, 1.2fr) minmax(180px, 0.8fr) 130px 140px 150px;
+    align-items: center;
+    padding: 14px 20px;
+    gap: 15px;
+}
+.table-header-grid {
+    background: #202020;
+    border-bottom: 2px solid #333; /* Added a stronger border */
+    font-size: 0.72rem; /* Slightly smaller for that professional grid look */
+    font-weight: 800; /* Bolder */
+    color: #cca43b; /* Changed to your brand Gold for labels */
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 18px 20px;
+}
+
+body.light-mode .table-header-grid {
+    background: #f3f4f6;
+    border-bottom-color: #e5e7eb;
+}
+
+.appointment-row-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 0.88rem;
+    color: #dddddd;
+    transition: background-color 0.2s;
+}
+
+body.light-mode .appointment-row-item {
+    background: #ffffff;
+    border-bottom-color: #f3f4f6;
+    color: #374151;
+}
+
+body.light-mode .appointment-row-item:hover {
+    background-color: #f9fafb;
+}
+
+body.light-mode .client-info-card-block h4,
+body.light-mode .date-display-block .main-date {
+    color: #111827;
+}
+
+.appointment-row-item:last-child {
+    border-bottom: none;
+}
+
+.appointment-row-item:hover {
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+/* Data Column Alignment Variations */
+.col-id { font-weight: 600; color: #aaaaaa; }
+
+/* Client Info Card Block layout styling */
+.client-info-card-block h4 {
+    margin: 0 0 6px 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+.client-meta-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: #aaaaaa;
+    margin-bottom: 4px;
+}
+.client-meta-line i {
+    width: 14px;
+    color: #cca43b;
+    font-size: 0.85rem;
+}
+.client-meta-line.phone-line {
+    margin-top: 6px;
+    color: #dddddd;
+}
+
+/* Date Details Styling */
+.date-display-block .main-date {
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+.date-display-block .sub-time {
+    font-size: 0.78rem;
+    color: #888888;
+}
+
+/* Status Pill Rules Engine matching UI image view */
+.status-pill-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    width: fit-content;
+}
+.status-pill-badge.approved { background: rgba(40, 167, 69, 0.12); color: #2ea84a; }
+.status-pill-badge.pending { background: rgba(255, 193, 7, 0.12); color: #ffc107; }
+.status-pill-badge.cancelled { background: rgba(220, 53, 69, 0.12); color: #dc3545; }
+.status-pill-badge.completed { background: rgba(0, 123, 255, 0.12); color: #007bff; }
+
+.col-requested {
+    font-size: 0.82rem;
+    color: #888888;
+}
+
+/* Action Trigger Command Utility Strip Layout */
+.actions-trigger-strip {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end; /* Keeps buttons aligned to the right */
+}
+
+.action-icon-btn {
+    background: #333333;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 0.85rem;
+    transition: background 0.2s, transform 0.1s;
+    transform: translateY(-2px);
+    border-color: #cca43b;
+}
+
+.action-icon-btn.btn-view { background: #cca43b; color: #111111; }
+.action-icon-btn.btn-view:hover { background: #e5b945; }
+
+.action-icon-btn.btn-approve { background: #4a4a4a; color: #ffffff; }
+.action-icon-btn.btn-approve:hover { background: #28a745; border-color: #28a745; }
+
+.action-icon-btn.btn-delete { background: #dc3545; color: #ffffff; }
+.action-icon-btn.btn-delete:hover { background: #dc3545; border-color: #dc3545; }
+
+/* Empty state styling layouts */
+.placeholder-loading-state,
+.empty-data-alert {
+    padding: 40px;
+    text-align: center;
+    color: #666666;
+    font-size: 0.9rem;
+    grid-column: 1 / -1;
+}
+.placeholder-loading-state i {
+    margin-right: 8px;
+    color: #cca43b;
+}
+
+
+
+
+.table-header-grid, 
+.appointment-row-item {
+    /* Change the last value from 150px to 180px */
+    grid-template-columns: 60px minmax(280px, 1.2fr) minmax(180px, 0.8fr) 130px 140px 180px;
+}
+
+.col-actions {
+    display: flex;
+    justify-content: flex-end; /* Keeps them locked to the right side */
+    gap: 8px;
+}

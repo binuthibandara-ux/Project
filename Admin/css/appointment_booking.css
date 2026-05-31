@@ -1,0 +1,104 @@
+:root {
+    --black: #111111;
+    --gold: #C9A24D;
+    --gold-dark: #B08A3C;
+    --white: #ffffff;
+    --gray: #cccccc;
+}
+
+body {
+    background: #1a1a1a;
+    font-family: Arial, sans-serif;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.booking-container {
+    background: var(--black);
+    padding: 35px;
+    width: 500px;
+    border-radius: 14px;
+    border: 1px solid var(--gold);
+    color: var(--white);
+}
+
+.booking-container h2 {
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+fieldset {
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+legend {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--white);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.confirm-btn,
+.cancel-btn {
+    padding: 12px 20px;
+    font-weight: bold;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    width: 48%;
+}
+
+.confirm-btn {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.confirm-btn:hover {
+    background: var(--gold-dark);
+    color: var(--black);
+}
+
+.cancel-btn {
+    background: var(--gray);
+    color: var(--black);
+}
+
+.cancel-btn:hover {
+    background: #999;
+}

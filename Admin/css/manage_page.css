@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+body {
+    background: linear-gradient(180deg, #f7f7f7, #f2f3f5);
+    color: #111;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: linear-gradient(135deg, #111111, #B08A3C);
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar .logo {
+    text-align: center;
+}
+
+.sidebar .logo img {
+    width: 160px;
+    margin-bottom: 40px;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    margin-bottom: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: white;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    background: #C9A24D;
+    color: black;
+    transform: translateX(5px);
+}
+
+.logout-btn {
+    text-decoration: none;
+    background: #C9A24D;
+    color: black;
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #B08A3C;
+    transform: scale(1.05);
+}
+
+
+.main {
+    flex: 1;
+    padding: 40px;
+}
+
+.page-container {
+    background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(0,0,0,0.06);
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    backdrop-filter: blur(10px);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #111;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+
+.top-actions input,
+.top-actions select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    background: #fff;
+    transition: 0.25s ease;
+}
+
+.top-actions input:focus,
+.top-actions select:focus {
+    border-color: #C9A24D;
+    box-shadow: 0 0 0 3px rgba(201,162,77,0.15);
+}
+
+
+.primary-btn {
+    background: #C9A24D;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.primary-btn:hover {
+    background: #B08A3C;
+    transform: translateY(-1px);
+}
+
+.add-lawyer-btn {
+    background: #10b981;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.add-lawyer-btn:hover {
+    background: #059669;
+    transform: translateY(-1px);
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+thead {
+    background: #111111;
+    color: white;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+
+tr {
+    transition: 0.2s ease;
+}
+
+tr:hover {
+    background: rgba(201,162,77,0.06);
+}
+
+
+.action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #C9A24D;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: 0.25s ease;
+    font-weight: 500;
+}
+
+.action-btn:hover {
+    background: #B08A3C;
+    transform: translateY(-1px);
+}
+
+.action-btn.danger {
+    background: #ef4444;
+    color: white;
+}
+
+.action-btn.success {
+    background: #10b981;
+    color: white;
+}
+
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.success {
+    background: #10b981;
+    color: white;
+}
+
+.badge.warning {
+    background: #f59e0b;
+    color: white;
+}
+
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        top: 0;
+        transition: 0.3s;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .top-actions {
+        flex-direction: column;
+    }
+}

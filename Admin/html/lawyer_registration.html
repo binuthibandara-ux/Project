@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lawyer Registration</title>
+<link rel="stylesheet" href="../css/lawyer_registration.css">
+</head>
+
+<body>
+<div class="page-wrapper">
+  <div class="form-container">
+    <h1>Lawyer Registration</h1>
+
+    <form action="../php/lawyer_registration.php" method="POST" enctype="multipart/form-data">
+      <div class="form-columns">
+
+        <!-- LEFT -->
+        <div class="left">
+          <h2>Basic Information</h2>
+
+          <div class="input-group">
+            <input type="text" name="full_name" required>
+            <label>Full Name</label>
+          </div>
+
+          <div class="input-group">
+            <input type="email" name="email" required>
+            <label>Email</label>
+          </div>
+
+          <div class="input-group">
+            <input type="text" name="address" required>
+            <label>Address</label>
+          </div>
+
+          <div class="input-group">
+            <input type="text" name="phone" id="phone" required>
+            <label>Phone Number</label>
+          </div>
+
+          <div class="input-group">
+            <input type="file" name="profile_photo">
+            <label>Profile Photo</label>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+          <h2>Professional Information</h2>
+
+          <div class="input-group">
+            <div class="dropdown">
+              <button type="button" class="dropbtn" id="dropbtn">Select Practice Area</button>
+              <div class="dropdown-content" id="practice_dropdown"></div>
+            </div>
+            <input type="hidden" name="practice_area" id="practice_area" required>
+          </div>
+
+          <div class="input-group">
+            <input type="text" name="qualification" required>
+            <label>Qualification</label>
+          </div>
+
+          <div class="input-group">
+            <input type="number" name="experience" required>
+            <label>Experience Years</label>
+          </div>
+
+          <div class="input-group">
+            <input type="number" name="fee" required>
+            <label>Consultation Fee</label>
+          </div>
+
+          <div class="input-group">
+            <select name="court" id="court" required>
+              <option value="" disabled selected>Select Court</option>
+              
+            </select>
+            <label>Court</label>
+          </div>
+
+          <div class="input-group">
+            <input type="text" name="username" required>
+            <label>Username</label>
+          </div>
+
+          <button type="submit">Register Lawyer</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../js/lawyer_registration.js"></script>
+</body>
+</html>

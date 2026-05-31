@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Cases - JusticeHub</title>
+    <link rel="stylesheet" href="../css/cases.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <!-- Main Brand Component Block -->
+        <div class="brand">
+            <div class="logo-text">JusticeHub</div>
+            <div class="logo-img">
+                <img src="../img/logo2.jpeg" alt="Justice Hub">
+            </div>
+        </div>
+        
+        <ul class="menu">
+            <li><a href="adminstyle.html">Dashboard</a></li>
+            <li><a href="ManageUsers.html">Manage Users</a></li>
+            <li><a href="ManageLawyers.html">Manage Lawyers</a></li>
+            <li><a href="Appointment.html">Appointments</a></li>
+            <li><a href="cases.html" class="active">Manage Cases</a></li>
+            <li><a href="upload_documents.html">Upload Case Documents</a></li>
+        </ul>
+        <a href="../php/logout.php" class="logout-btn">Log out</a>
+    </aside>
+
+    <div class="main">
+        <div class="topbar">
+            <h1 class="page-title">Case Management</h1>
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+                <div class="orbit">
+                    <span class="sun">☀️</span>
+                    <span class="moon">🌙</span>
+                    <span class="dot"></span>
+                </div>
+            </button>
+        </div>
+
+        <div class="page-container">
+            <div class="top-actions">
+                <input type="text" id="searchInput" placeholder="Search client, lawyer or case type...">
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <button id="searchBtn" class="primary-btn">Search</button>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Case ID</th>
+                        <th>Client Name</th>
+                        <th>Lawyer</th>
+                        <th>Case Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="caseTable">
+                    <tr>
+                        <td colspan="6">Loading legal case records...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="../js/manage_cases.js"></script>
+</body>
+</html>
