@@ -24,11 +24,26 @@ try {
     $stmt = $conn->prepare("UPDATE lawyer_cases SET status = ?, next_hearing_date = ?, updated_at = NOW() WHERE id = ? AND user_id = ?");
     $stmt->bind_param("ssii", $status, $hearingDate, $id, $_SESSION['user_id']);
 
+    // if ($stmt->execute()) {
+    //     echo json_encode(['success' => true]);
+    // } else {
+    //     echo json_encode(['success' => false, 'message' => $conn->error]);
+    // }
     if ($stmt->execute()) {
-        echo json_encode(['success' => true]);
-    } else {
-        echo json_encode(['success' => false, 'message' => $conn->error]);
-    }
+
+    echo json_encode([
+        'success' => true,
+        'affected_rows' => $stmt->affected_rows,
+        'session_user_id' => $_SESSION['user_id']
+    ]);
+
+} else {
+
+    echo json_encode([
+        'success' => false,
+        'message' => $stmt->error
+    ]);
+}
 } catch (Exception $e) {
     echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }

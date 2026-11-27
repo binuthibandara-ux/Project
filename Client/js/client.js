@@ -460,9 +460,13 @@ document.addEventListener("click", function (e) {
 });
 
 document.addEventListener("click", function(e) {
-    if (e.target.classList.contains("delete-btn")) {
+    const deleteBtn = e.target.closest(".delete-btn");
 
-        const id = e.target.dataset.id;
+if (deleteBtn) {
+
+    const id = deleteBtn.dataset.id;
+
+    console.log("Delete ID:", id);
 
         Swal.fire({
             title: "Delete this document?",
@@ -471,23 +475,34 @@ document.addEventListener("click", function(e) {
         }).then(result => {
             if (result.isConfirmed) {
 
+                // fetch("/Project/Client/php/delete_document.php", {
+                //     method: "POST",
+                //     headers: {
+                //         "Content-Type": "application/json"
+                //     },
+                //     body: JSON.stringify({ document_id: id })
+                // })
                 fetch("/Project/Client/php/delete_document.php", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ document_id: id })
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        Swal.fire("Deleted!", "", "success");
-                        loadDocuments(); 
-                    } else {
-                        Swal.fire("Error", data.error, "error");
-                    }
-                });
-            }
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ document_id: id })
+})
+.then(res => res.text())
+.then(data => {
+    console.log(data);
+});
+    //             .then(res => res.json())
+    //             .then(data => {
+    //                 if (data.success) {
+    //                     Swal.fire("Deleted!", "", "success");
+    //                     loadDocuments(); 
+    //                 } else {
+    //                     Swal.fire("Error", data.error, "error");
+    //                 }
+    //             });
+             }
         });
     }
 });
@@ -670,6 +685,7 @@ document.addEventListener("change", function(e) {
                 document.getElementById("uploadFormArea").classList.remove("hidden");
             });
     }
+
 });
 
 });

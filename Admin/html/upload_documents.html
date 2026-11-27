@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -67,5 +67,183 @@
 </div>
 
 <script src="../js/upload_document.js"></script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Case Document - JusticeHub</title>
+
+    <link rel="stylesheet" href="../css/upload_document.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo-text">JusticeHub</div>
+
+            <div class="logo-img">
+                <img src="../img/logo2.jpeg" alt="Justice Hub">
+            </div>
+        </div>
+
+        <ul class="menu">
+            <li><a href="adminstyle.html">Dashboard</a></li>
+            <li><a href="ManageUsers.html">Manage Users</a></li>
+            <li><a href="ManageLawyers.html">Manage Lawyers</a></li>
+            <li><a href="Appointment.html">Appointments</a></li>
+            <li><a href="cases.html">Manage Cases</a></li>
+            <li>
+                <a href="upload_documents.html" class="active">
+                    Upload Case Documents
+                </a>
+            </li>
+        </ul>
+
+        <a href="../php/logout.php" class="logout-btn">Log out</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="topbar">
+
+            <h1 class="page-title">Document Management</h1>
+
+            <button id="themeToggle" class="theme-btn"
+                    aria-label="Toggle Theme">
+
+                <div class="orbit">
+                    <span class="sun">☀️</span>
+                    <span class="moon">🌙</span>
+                    <span class="dot"></span>
+                </div>
+
+            </button>
+
+        </div>
+
+
+        <!-- UPLOAD FORM -->
+        <div class="page-container">
+
+            <div class="upload-box">
+
+                <h2>Upload Case Document</h2>
+
+                <form action="../php/upload_documents.php"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+
+                    <!-- SELECT CLIENT -->
+                    <label for="client">Select Client</label>
+
+                    <select id="client" name="client_id" required>
+
+                        <option value="">Loading clients...</option>
+
+                    </select>
+
+
+                    <!-- SELECT CASE -->
+                    <label for="case">Select Case</label>
+
+                    <select id="case" name="case_id" required disabled>
+
+                        <option value="">Select a client first</option>
+
+                    </select>
+
+
+                    <!-- CLIENT DETAILS -->
+                    <label for="client_name">Client Name</label>
+
+                    <input type="text"
+                           id="client_name"
+                           placeholder="Client Name"
+                           readonly>
+
+
+                    <label for="email">Client Email</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Client Email"
+                           readonly
+                           required>
+
+
+                    <!-- LAWYER DETAILS -->
+                    <label for="lawyer_name">Lawyer Name</label>
+
+                    <input type="text"
+                           id="lawyer_name"
+                           name="lawyer_name"
+                           placeholder="Lawyer Name"
+                           readonly>
+
+
+                    <!-- PRACTICE AREA -->
+                    <label for="practice_area">Practice Area</label>
+
+                    <input type="text"
+                           id="practice_area"
+                           name="practice_area"
+                           placeholder="Practice Area"
+                           readonly>
+
+
+                    <!-- DESCRIPTION -->
+                    <label for="description">Document Description</label>
+
+                    <textarea name="description"
+                              id="description"
+                              placeholder="Enter document description"
+                              required></textarea>
+
+
+                    <!-- FILE UPLOAD -->
+                    <div class="file-wrapper">
+
+                        <input type="file"
+                               id="document"
+                               name="document"
+                               accept=".pdf,.doc,.docx,.jpg,.png"
+                               required>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+                    <button type="submit">
+                        Upload & Send Document
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="../js/upload_document.js"></script>
+
 </body>
 </html>

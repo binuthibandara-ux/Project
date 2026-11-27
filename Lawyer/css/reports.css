@@ -1,0 +1,333 @@
+
+/* =========================================
+   JUSTICEHUB - REPORTS PAGE
+   DARK MODE + LIGHT MODE
+   Matches Appointments Page Theme
+========================================= */
+
+/* PAGE BACKGROUND */
+
+.main-viewport {
+    background: #111111;
+    color: #ffffff;
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.light-mode .main-viewport {
+    background: #f8fafc;
+    color: #111827;
+}
+
+/* PAGE CONTEXT */
+
+.top-header h1 {
+    color: #ffffff;
+}
+
+.top-header .subtitle {
+    color: #aaaaaa;
+}
+
+body.light-mode .top-header h1 {
+    color: #111827;
+}
+
+body.light-mode .top-header .subtitle {
+    color: #6b7280;
+}
+
+/* =========================================
+   SUMMARY SECTION
+========================================= */
+
+.report-summary {
+    margin: 25px 0;
+}
+
+.report-summary-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: 300px;
+    padding: 22px;
+    border-radius: 12px;
+
+    background: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+    color: #ffffff;
+
+    transition: 0.3s ease;
+}
+
+body.light-mode .report-summary-card {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    color: #111827;
+}
+
+.report-summary-card h3 {
+    font-size: 13px;
+    margin: 0 0 10px;
+    color: #aaaaaa;
+}
+
+body.light-mode .report-summary-card h3 {
+    color: #6b7280;
+}
+
+.report-summary-card p {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+}
+
+body.light-mode .report-summary-card p {
+    color: #111827;
+}
+
+.report-summary-card i {
+    font-size: 30px;
+    color: #cca43b;
+}
+
+/* =========================================
+   REPORTS PANEL
+========================================= */
+
+.reports-panel {
+    padding: 25px;
+    border-radius: 12px;
+
+    background: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    width: 100%;
+    margin-bottom: 2rem;
+    overflow: hidden;
+
+    color: #ffffff;
+
+    transition: 0.3s ease;
+}
+
+body.light-mode .reports-panel {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    color: #374151;
+}
+
+/* =========================================
+   REPORTS HEADING
+========================================= */
+
+.reports-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.reports-heading h2 {
+    margin: 0 0 7px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+body.light-mode .reports-heading h2 {
+    color: #111827;
+}
+
+.reports-heading p {
+    margin: 0;
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+body.light-mode .reports-heading p {
+    color: #6b7280;
+}
+
+/* =========================================
+   REFRESH BUTTON
+========================================= */
+
+.refresh-btn {
+    padding: 10px 15px;
+
+    border: 1px solid #cca43b;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #cca43b;
+
+    cursor: pointer;
+    font-size: 0.85rem;
+
+    transition: all 0.2s ease;
+}
+
+.refresh-btn:hover {
+    background: #cca43b;
+    color: #111111;
+}
+
+body.light-mode .refresh-btn {
+    color: #92702e;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.reports-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+/* Table headings */
+
+.reports-panel th {
+    padding: 18px 12px;
+
+    background: #202020;
+    border-bottom: 2px solid #333333;
+
+    color: #cca43b;
+
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+body.light-mode .reports-panel th {
+    background: #f3f4f6;
+    border-bottom-color: #e5e7eb;
+}
+
+/* Table data */
+
+.reports-panel td {
+    padding: 15px 12px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    font-size: 0.85rem;
+    color: #dddddd;
+    text-align: left;
+}
+
+body.light-mode .reports-panel td {
+    background: #ffffff;
+    border-bottom-color: #f3f4f6;
+    color: #374151;
+}
+
+/* Table hover */
+
+.reports-panel tbody tr {
+    transition: background 0.2s ease;
+}
+
+.reports-panel tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+body.light-mode .reports-panel tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* =========================================
+   STATUS BADGE
+========================================= */
+
+.report-status {
+    display: inline-block;
+
+    background: rgba(40, 167, 69, 0.12);
+    color: #2ea84a;
+
+    padding: 6px 10px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   GENERATE REPORT BUTTON
+========================================= */
+
+.generate-report-btn {
+    background: #cca43b;
+    color: #111111;
+
+    padding: 9px 12px;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: all 0.2s ease;
+}
+
+.generate-report-btn:hover {
+    background: #e5b945;
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   EMPTY / LOADING STATE
+========================================= */
+
+.no-reports {
+    text-align: center !important;
+    padding: 40px !important;
+    color: #888888 !important;
+}
+
+body.light-mode .no-reports {
+    color: #6b7280 !important;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+
+    .reports-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reports-panel {
+        padding: 16px;
+    }
+
+    .report-summary-card {
+        max-width: 100%;
+    }
+}

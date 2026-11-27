@@ -1,45 +1,83 @@
+
 <?php
 
 include "db.php";
 
-$practice_area = $_GET['practice_area'];
+header("Content-Type: application/json; charset=UTF-8");
+
+$practice_area = isset($_GET['practice_area'])
+    ? trim($_GET['practice_area'])
+    : "";
 
 $query = "
-SELECT 
-    lawyer.lawyer_id,
-    lawyer.full_name,
-    lawyer.qualification,
-    lawyer.experience_years,
-    lawyer.consultation_fee,
-    lawyer.address,
-    service.service_name
+    SELECT
+        l.lawyer_id,
+        l.full_name,
+        l.qualification,
+        l.experience_years,
+        l.consultation_fee,
+        l.address,
 
-FROM lawyer
+        (
+            SELECT GROUP_CONCAT(
+                DISTINCT s.service_name
+                ORDER BY s.service_name
+                SEPARATOR ', '
+            )
+            FROM lawyer_service ls
+            INNER JOIN service s
+                ON ls.service_id = s.service_id
+            WHERE ls.lawyer_id = l.lawyer_id
+        ) AS practice_areas
 
-JOIN lawyer_service 
-ON lawyer.lawyer_id = lawyer_service.lawyer_id
+    FROM lawyer l
 
-JOIN service
-ON lawyer_service.service_id = service.service_id
+    WHERE (
+        ? = ''
+        OR EXISTS (
+            SELECT 1
+            FROM lawyer_service ls
+            INNER JOIN service s
+                ON ls.service_id = s.service_id
+            WHERE ls.lawyer_id = l.lawyer_id
+            AND s.service_name = ?
+        )
+    )
 
-WHERE service.service_name = ?
+    ORDER BY l.full_name ASC
 ";
 
 $stmt = $conn->prepare($query);
 
-$stmt->bind_param("s", $practice_area);
+if (!$stmt) {
+    http_response_code(500);
+    echo json_encode([
+        "error" => "Could not prepare the database query."
+    ]);
+    exit;
+}
 
-$stmt->execute();
+$stmt->bind_param("ss", $practice_area, $practice_area);
+
+if (!$stmt->execute()) {
+    http_response_code(500);
+    echo json_encode([
+        "error" => "Could not retrieve lawyers."
+    ]);
+    exit;
+}
 
 $result = $stmt->get_result();
 
 $data = [];
 
-while($row = $result->fetch_assoc())
-{
+while ($row = $result->fetch_assoc()) {
     $data[] = $row;
 }
 
 echo json_encode($data);
+
+$stmt->close();
+$conn->close();
 
 ?>

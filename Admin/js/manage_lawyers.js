@@ -14,10 +14,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (params.get("updated") === "1") {
         alert("Lawyer updated successfully!");
         window.history.replaceState({}, document.title, window.location.pathname);
-        loadLawyers();
+        loadLawyers(); 
     }
-
-    // Capture User Input Filters
+    
     const searchBtn = document.getElementById("searchBtn");
     const searchInput = document.getElementById("searchInput");
     const statusFilter = document.getElementById("statusFilter");
@@ -30,10 +29,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (searchInput) {
-        searchInput.addEventListener("keyup", loadLawyers);
-        searchInput.addEventListener("keypress", (e) => {
-            if (e.key === "Enter") loadLawyers();
-        });
+       
+        searchInput.addEventListener("input", loadLawyers); 
     }
 
     if (statusFilter) {
@@ -43,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const themeBtn = document.getElementById("themeToggle");
 
-    // Initialize application storage theme layer state
+   
     if (localStorage.getItem("theme") === "dark") {
         document.body.classList.add("dark-mode");
     }
@@ -61,15 +58,22 @@ function loadLawyers() {
     const statusInput = document.getElementById("statusFilter");
     const table = document.getElementById("lawyerTable");
 
-    if (!table) return;
+    if (!table) {
+        console.error("Error: Element with ID 'lawyerTable' not found in DOM.");
+        return;
+    }
 
     const search = searchInput ? searchInput.value : "";
     const status = statusInput ? statusInput.value : "";
     const url = `../php/get_lawyers.php?search=${encodeURIComponent(search)}&status=${encodeURIComponent(status)}&t=${Date.now()}`;
 
     fetch(url)
-        .then(res => res.json())
+        .then(res => {
+            if (!res.ok) throw new Error(`Network response error: ${res.status}`);
+            return res.json();
+        })
         .then(data => {
+           
             table.innerHTML = "";
 
             if (!data || data.length === 0) {
@@ -81,10 +85,13 @@ function loadLawyers() {
                 return;
             }
 
+        
+            let rowsHtml = "";
+
             data.forEach(lawyer => {
                 const statusClass = (lawyer.status || 'Pending') === 'Approved' ? 'success' : 'warning';
                 
-                table.innerHTML += `
+                rowsHtml += `
                     <tr>
                         <td>${lawyer.lawyer_id}</td>
                         <td>${lawyer.full_name}</td>
@@ -104,8 +111,14 @@ function loadLawyers() {
                     </tr>
                 `;
             });
+
+           
+            table.innerHTML = rowsHtml;
         })
-        .catch(err => console.error("Error loading lawyers:", err));
+        .catch(err => {
+            console.error("Error loading lawyers:", err);
+            table.innerHTML = `<tr><td colspan="8" style="text-align: center; color: red;">Failed to load data. Check console.</td></tr>`;
+        });
 }
 
 

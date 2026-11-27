@@ -12,6 +12,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
+
 $user_id = $_SESSION['user_id'];
 $client_id = $_SESSION['client_id'];
 

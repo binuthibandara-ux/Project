@@ -183,13 +183,43 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     // Placeholder Actions
-    window.downloadDoc = function(id) {
-        alert("Preparing download for document #" + id);
-    };
 
-    window.deleteDoc = function(id) {
-        if (confirm("Are you sure you want to delete this document?")) {
-            alert("Delete command triggered for #" + id);
+// Download Document
+window.downloadDoc = function(id) {
+    window.location.href = "../php/download_document.php?id=" + encodeURIComponent(id);
+};
+
+// Delete Document
+window.deleteDoc = function(id) {
+
+    if (!confirm("Are you sure you want to delete this document?")) {
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("document_id", id);
+
+    fetch("../php/delete_document.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if (data.success) {
+            alert(data.message || "Document deleted successfully!");
+
+            // Refresh document list and statistics
+            fetchDocumentsData();
+        } else {
+            alert("Delete failed: " + data.message);
         }
-    };
+
+    })
+    .catch(error => {
+        console.error("Delete error:", error);
+        alert("Something went wrong while deleting the document.");
+    });
+};
+
 });

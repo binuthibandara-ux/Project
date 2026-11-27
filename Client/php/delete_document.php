@@ -19,7 +19,12 @@ if (!$id) {
 }
 
 /* get file info and verify the logged-in client uploaded it */
-$stmt = $conn->prepare("SELECT document_id, file_name, user_id, uploaded_by FROM document WHERE document_id = ?");
+// $stmt = $conn->prepare("SELECT document_id, file_name, user_id, uploaded_by FROM document WHERE document_id = ?");
+$stmt = $conn->prepare("
+    SELECT document_id, file_name, user_id
+    FROM document
+    WHERE document_id = ?
+");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -27,8 +32,8 @@ $result = $stmt->get_result();
 if ($row = $result->fetch_assoc()) {
 
     $current_user_id = intval($_SESSION['user_id']);
-    $uploader_id = isset($row['user_id']) && $row['user_id'] !== null ? intval($row['user_id']) : intval($row['uploaded_by'] ?? 0);
-
+    // $uploader_id = isset($row['user_id']) && $row['user_id'] !== null ? intval($row['user_id']) : intval($row['uploaded_by'] ?? 0);
+$uploader_id = intval($row['user_id']);
     if ($uploader_id !== $current_user_id) {
         echo json_encode(["success" => false, "error" => "You can only delete documents you uploaded"]);
         exit;
@@ -56,3 +61,4 @@ if ($row = $result->fetch_assoc()) {
 } else {
     echo json_encode(["success" => false, "error" => "Document not found"]);
 }
+

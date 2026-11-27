@@ -123,17 +123,37 @@ document.addEventListener("DOMContentLoaded", function() {
                     <span class="status-pill-badge ${item.status.toLowerCase()}">${item.status}</span>
                 </div>
                 <div class="col-requested">${formatCalendarDateString(item.created_at)}</div>
-                <div class="col-actions actions-trigger-strip">
-                    <button class="action-icon-btn btn-view" title="View details" onclick="executeRowAction(${item.id}, 'view')">
-                        <i class="fa-regular fa-eye"></i>
-                    </button>
-                    <button class="action-icon-btn btn-approve" title="Approve appointment" onclick="executeRowAction(${item.id}, 'approve')" ${item.status.toLowerCase() === 'approved' ? 'style="visibility:hidden;"' : ''}>
-                        <i class="fa-solid fa-check"></i>
-                    </button>
-                    <button class="action-icon-btn btn-delete" title="Cancel appointment" onclick="executeRowAction(${item.id}, 'cancel')" ${item.status.toLowerCase() === 'cancelled' ? 'style="visibility:hidden;"' : ''}>
-                        <i class="fa-regular fa-trash-can"></i>
-                    </button>
-                </div>
+               <div class="col-actions actions-trigger-strip">
+
+    <button class="action-icon-btn btn-view"
+        title="View details"
+        onclick="executeRowAction(${item.id}, 'view')">
+        <i class="fa-regular fa-eye"></i>
+    </button>
+
+    ${item.status.toLowerCase() === 'pending' ? `
+        <button class="action-icon-btn btn-approve"
+            title="Approve appointment"
+            onclick="executeRowAction(${item.id}, 'approve')">
+            <i class="fa-solid fa-check"></i>
+        </button>
+
+        <button class="action-icon-btn btn-delete"
+            title="Cancel appointment"
+            onclick="executeRowAction(${item.id}, 'cancel')">
+            <i class="fa-regular fa-trash-can"></i>
+        </button>
+    ` : ''}
+
+    ${item.status.toLowerCase() === 'approved' ? `
+        <button class="action-icon-btn btn-complete"
+            title="Complete appointment"
+            onclick="executeRowAction(${item.id}, 'complete')">
+            <i class="fa-solid fa-circle-check"></i>
+        </button>
+    ` : ''}
+
+</div>
             `;
             rowsContainer.appendChild(rowViewNode);
         });

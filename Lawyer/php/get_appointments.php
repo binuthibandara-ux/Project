@@ -6,6 +6,8 @@ header("Access-Control-Allow-Origin: *");
 // Start session to access $_SESSION variables
 session_start();
 
+
+
 // Force require the central database configuration layout
 require_once "db.php"; 
 

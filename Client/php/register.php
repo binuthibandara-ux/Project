@@ -14,6 +14,7 @@ if(!$data){
     exit();
 }
 
+
 // fetch data from JSON
 $first_name = trim($data['first_name']);
 $last_name = trim($data['last_name']);

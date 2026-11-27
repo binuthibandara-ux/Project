@@ -682,7 +682,7 @@ body.light-theme .sidebar {
     background: #1a1a1a;
     border-top: 2px solid var(--gold);
 }
-.case-table{
+/* .case-table{
 width:100%;
 border-collapse:collapse;
 margin-top:20px;
@@ -708,7 +708,122 @@ color:var(--black);
 
 .case-table tr:hover{
 background:#f8f8f8;
+} */
+
+
+/* =========================================
+   CASE TRACKING TABLE
+   DARK MODE + LIGHT MODE
+========================================= */
+
+/* DARK MODE - DEFAULT */
+
+.case-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+
+    background: #161616;
+    border-radius: 10px;
+    overflow: hidden;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
+
+.case-table th {
+    background: #202020;
+    color: #C9A24D;
+
+    padding: 14px 12px;
+    text-align: left;
+    font-weight: 600;
+
+    border-bottom: 2px solid #333333;
+}
+
+.case-table td {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid #333333;
+
+    color: #dddddd;
+    background: #161616;
+}
+
+/* Row Hover - Dark Mode */
+
+.case-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.case-table tbody tr:hover {
+    background: #252525;
+}
+
+.case-table tbody tr:hover td {
+    background: #252525;
+}
+
+/* Last Row */
+
+.case-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status */
+
+.case-table .status {
+    color: #C9A24D;
+    font-weight: bold;
+}
+
+/* View Button */
+
+.case-table .view-btn {
+    background: #C9A24D;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #111111;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.case-table .view-btn:hover {
+    background: #B08A3C;
+}
+
+/* =========================================
+   LIGHT MODE
+========================================= */
+
+body.light-theme .case-table {
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .case-table th {
+    background: #f3f4f6;
+    color: #B08A3C;
+    border-bottom-color: #e5e7eb;
+}
+
+body.light-theme .case-table td {
+    background: #ffffff;
+    color: #374151;
+    border-bottom-color: #e5e7eb;
+}
+
+body.light-theme .case-table tbody tr:hover,
+body.light-theme .case-table tbody tr:hover td {
+    background: #f8f8f8;
+}
+
+body.light-theme .case-table .status {
+    color: #B08A3C;
+}
+
 
 .status{
 color:var(--gold);

@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Hub - Case Reports</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/reports.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <div id="navigation-sidebar-container"></div>
+
+    <main class="main-viewport">
+
+        <header class="top-header">
+            <div class="title-context">
+                <h1>Final Case Reports</h1>
+                <p class="subtitle">
+                    Generate reports for your completed legal cases.
+                </p>
+            </div>
+
+            <div id="global-header-actions-mount"></div>
+        </header>
+
+        <section class="report-summary">
+            <div class="report-summary-card">
+                <div>
+                    <h3>Completed Cases</h3>
+                    <p id="completed-count">0</p>
+                </div>
+                <i class="fa-solid fa-folder-closed"></i>
+            </div>
+        </section>
+
+        <section class="reports-panel">
+
+            <div class="reports-heading">
+                <div>
+                    <h2>Completed Cases</h2>
+                    <p>Select a case to generate its final report.</p>
+                </div>
+
+                <button id="refresh-reports" class="refresh-btn">
+                    <i class="fa-solid fa-rotate"></i> Refresh
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CASE ID</th>
+                            <th>CASE TITLE</th>
+                            <th>CLIENT</th>
+                            <th>PRACTICE AREA</th>
+                            <th>CLOSED DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="completed-cases-body">
+                        <tr>
+                            <td colspan="7">Loading completed cases...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/navigation.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/reports.js"></script>
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . '/../../Lawyer/includes/file_encryption.php';
+// require_once __DIR__ . '/../../Lawyer/includes/file_encryption.php';
 $conn = new mysqli("localhost", "root", "", "legal_system");
 
 if (!isset($_GET['id'])) {

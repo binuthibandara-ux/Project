@@ -293,3 +293,12 @@ body.light-mode .date-display-block .main-date {
     justify-content: flex-end; /* Keeps them locked to the right side */
     gap: 8px;
 }
+.btn-complete{
+    background:#28a745;
+    color:#fff;
+    border:none;
+}
+
+.btn-complete:hover{
+    opacity:0.9;
+}
