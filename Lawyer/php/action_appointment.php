@@ -1,196 +1,47 @@
-<!-- <?php
-header('Content-Type: application/json');
-
-session_start();
-require_once "db.php";
-
-
-
-$rawInput = file_get_contents('php://input');
-$data = json_decode($rawInput, true);
-
-if (!isset($data['id'], $data['action'])) {
-    echo json_encode([
-        'success' => false,
-        'message' => 'Missing data.'
-    ]);
-    exit;
-}
-
-// Map actions to appointment statuses
-$actionMap = [
-    'approve'  => 'Approved',
-    'cancel'   => 'Cancelled',
-    'complete' => 'Completed'
-];
-
-$newStatus = $actionMap[$data['action']] ?? null;
-
-if (!$newStatus) {
-    echo json_encode([
-        'success' => false,
-        'message' => 'Invalid action type.'
-    ]);
-    exit;
-}
-
-try {
-
-    // Update appointment status
-    $stmt = $conn->prepare("
-        UPDATE appointment
-        SET status = ?
-        WHERE appointment_id = ?
-    ");
-
-    $stmt->bind_param("si", $newStatus, $data['id']);
-
-    if (!$stmt->execute()) {
-        throw new Exception($stmt->error);
-    }
-    // Update existing case when appointment is completed/cancelled
-if ($data['action'] === 'complete') {
-
-    $updateCase = $conn->prepare("
-        UPDATE lawyer_cases
-        SET status = 'Case Closed'
-        WHERE appointment_id = ?
-    ");
-
-    $updateCase->bind_param("i", $data['id']);
-    $updateCase->execute();
-}
-
-if ($data['action'] === 'cancel') {
-
-    $updateCase = $conn->prepare("
-        UPDATE lawyer_cases
-        SET status = 'Case Closed'
-        WHERE appointment_id = ?
-    ");
-
-    $updateCase->bind_param("i", $data['id']);
-    $updateCase->execute();
-}
-
-    // If approved, create a case automatically
-    if ($data['action'] === 'approve') {
-
-        // Check if case already exists
-        $checkCase = $conn->prepare("
-            SELECT id
-            FROM lawyer_cases
-            WHERE appointment_id = ?
-        ");
-
-        $checkCase->bind_param("i", $data['id']);
-        $checkCase->execute();
-
-        $existingCase = $checkCase->get_result();
-
-        if ($existingCase->num_rows == 0) {
-
-            // Get lawyer user_id
-            $lawyerQuery = $conn->prepare("
-                SELECT l.user_id,
-                       l.full_name
-                FROM appointment a
-                JOIN lawyer l
-                    ON a.lawyer_id = l.lawyer_id
-                WHERE a.appointment_id = ?
-            ");
-
-            $lawyerQuery->bind_param("i", $data['id']);
-            $lawyerQuery->execute();
-
-            $lawyerData = $lawyerQuery->get_result()->fetch_assoc();
-
-            if ($lawyerData) {
-
-                $lawyerUserId = $lawyerData['user_id'];
-
-                $caseTitle = "Case for Appointment #" . $data['id'];
-
-                $insertCase = $conn->prepare("
-                    INSERT INTO lawyer_cases
-                    (
-                        user_id,
-                        appointment_id,
-                        case_title,
-                        status
-                    )
-                    VALUES
-                    (
-                        ?,
-                        ?,
-                        ?,
-                        'Case Filed'
-                    )
-                ");
-
-                $insertCase->bind_param(
-                    "iis",
-                    $lawyerUserId,
-                    $data['id'],
-                    $caseTitle
-                );
-
-                if (!$insertCase->execute()) {
-                    throw new Exception(
-                        "Case creation failed: " . $insertCase->error
-                    );
-                }
-                
-            } else {
-                throw new Exception(
-                    "Lawyer not found for appointment."
-                );
-            }
-        }
-    }
-
-    echo json_encode([
-        'success' => true,
-        'message' => 'Appointment updated successfully.'
-    ]);
-
-} catch (Exception $e) {
-
-    echo json_encode([
-        'success' => false,
-        'message' => $e->getMessage()
-    ]);
-}
-?> -->
-
 
 <?php
 header('Content-Type: application/json');
 session_start();
 
 date_default_timezone_set('Asia/Colombo');
-require_once "db.php";
 
-require_once "../../PHPMailer/src/Exception.php";
-require_once "../../PHPMailer/src/PHPMailer.php";
-require_once "../../PHPMailer/src/SMTP.php";
+require_once __DIR__ . "/db.php";
+
+require_once __DIR__ . "/../../PHPMailer/src/Exception.php";
+require_once __DIR__ . "/../../PHPMailer/src/PHPMailer.php";
+require_once __DIR__ . "/../../PHPMailer/src/SMTP.php";
+
 
 
 
 $rawInput = file_get_contents('php://input');
 $data = json_decode($rawInput, true);
 
-if (!isset($data['id'], $data['action'])) {
+if (!is_array($data) || !isset($data['id'], $data['action'])) {
+
+    error_log("Appointment request error: " . $rawInput);
+
     echo json_encode([
         'success' => false,
         'message' => 'Missing data.'
     ]);
+
     exit;
 }
 
 $appointmentId = (int)$data['id'];
 
-// Map actions to appointment statuses
+if ($appointmentId <= 0) {
+    echo json_encode([
+        'success' => false,
+        'message' => 'Invalid appointment ID.'
+    ]);
+    exit;
+}
+
+
+
+
 $actionMap = [
     'approve'  => 'Approved',
     'cancel'   => 'Cancelled',
@@ -207,9 +58,11 @@ if (!$newStatus) {
     exit;
 }
 
+
 try {
 
-    // 1. Update appointment status
+    
+
     $stmt = $conn->prepare("
         UPDATE appointment
         SET status = ?
@@ -226,10 +79,33 @@ try {
         throw new Exception($stmt->error);
     }
 
+    if ($stmt->affected_rows === 0) {
+        $stmt->close();
+
+        $checkAppointment = $conn->prepare("
+            SELECT appointment_id
+            FROM appointment
+            WHERE appointment_id = ?
+        ");
+
+        $checkAppointment->bind_param("i", $appointmentId);
+        $checkAppointment->execute();
+
+        $appointmentExists = $checkAppointment->get_result()->num_rows > 0;
+
+        $checkAppointment->close();
+
+        if (!$appointmentExists) {
+            throw new Exception("Appointment not found.");
+        }
+    }
+
     $stmt->close();
 
 
-    // 2. Close the legal case and save completion date
+    
+    
+
     if ($data['action'] === 'complete') {
 
         $updateCase = $conn->prepare("
@@ -254,10 +130,10 @@ try {
     }
 
 
-    // 3. If approved, create a case automatically
+   
+
     if ($data['action'] === 'approve') {
 
-        // Check if case already exists
         $checkCase = $conn->prepare("
             SELECT id
             FROM lawyer_cases
@@ -273,11 +149,10 @@ try {
 
         $existingCase = $checkCase->get_result();
 
-        if ($existingCase->num_rows == 0) {
+        if ($existingCase->num_rows === 0) {
 
-            // Get lawyer user_id
             $lawyerQuery = $conn->prepare("
-                SELECT l.user_id, l.full_name
+                SELECT l.user_id
                 FROM appointment a
                 JOIN lawyer l
                     ON a.lawyer_id = l.lawyer_id
@@ -292,249 +167,351 @@ try {
             $lawyerQuery->execute();
 
             $lawyerData = $lawyerQuery->get_result()->fetch_assoc();
+
             $lawyerQuery->close();
 
-            if ($lawyerData) {
-
-                $lawyerUserId = $lawyerData['user_id'];
-
-                $caseTitle = "Case for Appointment #" . $appointmentId;
-
-                $insertCase = $conn->prepare("
-                    INSERT INTO lawyer_cases
-                    (
-                        user_id,
-                        appointment_id,
-                        case_title,
-                        status
-                    )
-                    VALUES (?, ?, ?, 'Case Filed')
-                ");
-
-                if (!$insertCase) {
-                    throw new Exception($conn->error);
-                }
-
-                $insertCase->bind_param(
-                    "iis",
-                    $lawyerUserId,
-                    $appointmentId,
-                    $caseTitle
-                );
-
-                if (!$insertCase->execute()) {
-                    throw new Exception(
-                        "Case creation failed: " . $insertCase->error
-                    );
-                }
-
-                $insertCase->close();
-
-            } else {
+            if (!$lawyerData) {
+                $checkCase->close();
                 throw new Exception("Lawyer not found for appointment.");
             }
+
+            $lawyerUserId = $lawyerData['user_id'];
+
+            $caseTitle = "Case for Appointment #" . $appointmentId;
+
+            $insertCase = $conn->prepare("
+                INSERT INTO lawyer_cases
+                (
+                    user_id,
+                    appointment_id,
+                    case_title,
+                    status
+                )
+                VALUES (?, ?, ?, 'Case Filed')
+            ");
+
+            if (!$insertCase) {
+                $checkCase->close();
+                throw new Exception($conn->error);
+            }
+
+            $insertCase->bind_param(
+                "iis",
+                $lawyerUserId,
+                $appointmentId,
+                $caseTitle
+            );
+
+            if (!$insertCase->execute()) {
+                $error = $insertCase->error;
+                $insertCase->close();
+                $checkCase->close();
+
+                throw new Exception("Case creation failed: " . $error);
+            }
+
+            $insertCase->close();
         }
 
         $checkCase->close();
     }
 
-     
-// ======================================
-// 4. SEND APPROVAL / CANCELLATION EMAIL
-// ======================================
 
-$emailSent = false;
-$emailError = null;
+    // ======================================
+    // 6. SEND APPROVAL / CANCELLATION EMAIL
+    // ======================================
 
-if (in_array($data['action'], ['approve', 'cancel'], true)) {
+    $emailSent = false;
+    $emailError = null;
 
-    try {
+    if (in_array($data['action'], ['approve', 'cancel'], true)) {
 
-        // Get client details
-        $clientQuery = $conn->prepare("
-            SELECT
-                c.first_name,
-                c.last_name,
-                u.email,
-                a.appointment_datetime
-            FROM appointment a
-            JOIN client c ON a.client_id = c.client_id
-            JOIN user u ON c.user_id = u.user_id
-            WHERE a.appointment_id = ?
-        ");
+        try {
 
-        if (!$clientQuery) {
-            throw new Exception($conn->error);
-        }
+            // Get client details
 
-        $clientQuery->bind_param("i", $appointmentId);
-        $clientQuery->execute();
+            $clientQuery = $conn->prepare("
+                SELECT
+                    c.first_name,
+                    c.last_name,
+                    u.email,
+                    a.appointment_datetime
+                FROM appointment a
+                JOIN client c
+                    ON a.client_id = c.client_id
+                JOIN user u
+                    ON c.user_id = u.user_id
+                WHERE a.appointment_id = ?
+            ");
 
-        $client = $clientQuery->get_result()->fetch_assoc();
-        $clientQuery->close();
+            if (!$clientQuery) {
+                throw new Exception($conn->error);
+            }
 
-        if (!$client || empty($client['email'])) {
-            throw new Exception("Client email address not found.");
-        }
+            $clientQuery->bind_param("i", $appointmentId);
+            $clientQuery->execute();
 
-        $clientName = $client['first_name'] . " " . $client['last_name'];
-        $clientEmail = $client['email'];
+            $client = $clientQuery->get_result()->fetch_assoc();
 
-        $appointmentDate = date(
-            "d M Y, h:i A",
-            strtotime($client['appointment_datetime'])
-        );
+            $clientQuery->close();
 
-        // Configure email
-        $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+            if (!$client || empty($client['email'])) {
+                throw new Exception("Client email address not found.");
+            }
 
-        $mail->isSMTP();
-   // Configure email
-$mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+            $clientName = $client['first_name'] . " " . $client['last_name'];
+            $clientEmail = $client['email'];
 
-$mail->isSMTP();
-$mail->Host = 'smtp.gmail.com';
-$mail->SMTPAuth = true;
+            $appointmentDate = date(
+                "d M Y, h:i A",
+                strtotime($client['appointment_datetime'])
+            );
 
-$mail->Username = getenv('JUSTICEHUB_EMAIL');
-$mail->Password = getenv('JUSTICEHUB_EMAIL_PASSWORD');
 
-if (empty($mail->Username) || empty($mail->Password)) {
-    throw new \Exception("Email SMTP credentials are not configured.");
-}
+            $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
 
-$mail->SMTPSecure = \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
-$mail->Port = 587;
 
-$mail->setFrom($mail->Username, 'Justice Hub');
-$mail->addAddress($clientEmail, $clientName);
+            // SMTP Configuration
 
-$mail->isHTML(true);
+            $mail->isSMTP();
+            $mail->Host = 'smtp.gmail.com';
+            $mail->SMTPAuth = true;
 
-        // Select email content based on the action
-        if ($data['action'] === 'approve') {
 
-            $mail->Subject = 'Your Appointment Has Been Approved - Justice Hub';
+            // Gmail SMTP Configuration
 
-            $heading = 'Appointment Approved!';
-            $message = 'Good news! Your appointment has been approved by your lawyer.';
-            $status = 'Approved';
-            $statusColor = 'green';
-            $closingMessage = 'Please be prepared for your appointment. If you have questions, contact your lawyer.';
+           $mail->Username = 'infojusticehub@gmail.com';
+           $mail->Password = 'hydugdtoplilkcme';
+            
+            $mail->SMTPSecure =
+                \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
 
-        } else {
+            $mail->Port = 587;
 
-            $mail->Subject = 'Your Appointment Has Been Cancelled - Justice Hub';
 
-            $heading = 'Appointment Cancelled';
-            $message = 'We regret to inform you that your appointment has been cancelled by your lawyer.';
-            $status = 'Cancelled';
-            $statusColor = '#dc3545';
-            $closingMessage = 'If you need another appointment, please contact your lawyer to arrange a new date.';
-        }
+            // Sender and receiver
 
-        // Email HTML
-        $safeName = htmlspecialchars($clientName, ENT_QUOTES, 'UTF-8');
-        $safeDate = htmlspecialchars($appointmentDate, ENT_QUOTES, 'UTF-8');
+            $mail->setFrom(
+                $mail->Username,
+                'Justice Hub'
+            );
 
-        $mail->Body = "
-            <div style='font-family:Arial; background:#f4f4f4; padding:30px;'>
-                <div style='max-width:600px; margin:auto; background:white;
-                            border-radius:10px; overflow:hidden;'>
+            $mail->addAddress($clientEmail, $clientName);
 
-                    <div style='background:#111; padding:25px; text-align:center;'>
-                        <h1 style='color:#C9A24D;'>JUSTICE HUB</h1>
-                        <p style='color:white;'>Legal Case Management System</p>
-                    </div>
 
-                    <div style='padding:30px; color:#333;'>
+            
 
-                        <h2 style='color:#B08A3C;'>$heading</h2>
+            if ($data['action'] === 'approve') {
 
-                        <p>Dear $safeName,</p>
+                $mail->Subject =
+                    'Your Appointment Has Been Approved - Justice Hub';
 
-                        <p>$message</p>
+                $heading = 'Appointment Approved!';
 
-                        <div style='background:#f8f8f8; padding:20px;'>
-                            <h3>Appointment Details</h3>
+                $message =
+                    'We are pleased to inform you that your appointment has been approved by your lawyer.';
 
-                            <p><strong>Appointment ID:</strong> #$appointmentId</p>
+                $status = 'Approved';
 
-                            <p><strong>Date and Time:</strong> $safeDate</p>
+                $statusColor = 'green';
 
-                            <p>
-                                <strong>Status:</strong>
-                                <span style='color:$statusColor;'>$status</span>
+                $closingMessage =
+                    'Please be prepared for your appointment. If you have questions, contact your lawyer.';
+
+            } else {
+
+                $mail->Subject =
+                    'Your Appointment Has Been Cancelled - Justice Hub';
+
+                $heading = 'Appointment Cancelled';
+
+                $message =
+                    'We regret to inform you that your appointment has been cancelled by your lawyer.';
+
+                $status = 'Cancelled';
+
+                $statusColor = '#dc3545';
+
+                $closingMessage =
+                    'If you need another appointment, please contact your lawyer to arrange a new date.';
+            }
+
+
+           
+
+            $safeName = htmlspecialchars(
+                $clientName,
+                ENT_QUOTES,
+                'UTF-8'
+            );
+
+            $safeDate = htmlspecialchars(
+                $appointmentDate,
+                ENT_QUOTES,
+                'UTF-8'
+            );
+
+            $mail->isHTML(true);
+
+            $mail->Body = "
+
+                <div style='font-family:Arial, sans-serif;
+                            background:#f4f4f4;
+                            padding:30px;'>
+
+                    <div style='max-width:600px;
+                                margin:auto;
+                                background:#ffffff;
+                                border-radius:10px;
+                                overflow:hidden;'>
+
+                        <div style='background:#111111;
+                                    padding:25px;
+                                    text-align:center;'>
+
+                            <h1 style='color:#C9A24D; margin:0;'>
+                                JUSTICE HUB
+                            </h1>
+
+                            <p style='color:#ffffff;'>
+                                Legal Case Management System
                             </p>
+
                         </div>
 
-                        <p>$closingMessage</p>
+                        <div style='padding:30px; color:#333333;'>
 
-                        <p>Thank you for using Justice Hub.</p>
+                            <h2 style='color:#B08A3C;'>
+                                $heading
+                            </h2>
 
-                        <p>
-                            Best regards,<br>
-                            <strong>Justice Hub Team</strong>
-                        </p>
+                            <p>Dear $safeName,</p>
+
+                            <p>$message</p>
+
+                            <div style='background:#f8f8f8;
+                                        padding:20px;
+                                        border-left:4px solid #C9A24D;
+                                        border-radius:5px;'>
+
+                                <h3>Appointment Details</h3>
+
+                                <p>
+                                    <strong>Appointment ID:</strong>
+                                    #$appointmentId
+                                </p>
+
+                                <p>
+                                    <strong>Date and Time:</strong>
+                                    $safeDate
+                                </p>
+
+                                <p>
+                                    <strong>Status:</strong>
+
+                                    <span style='color:$statusColor;
+                                                 font-weight:bold;'>
+                                        $status
+                                    </span>
+                                </p>
+
+                            </div>
+
+                            <p>$closingMessage</p>
+
+                            <p>
+                                Thank you for choosing Justice Hub.
+                            </p>
+
+                            <p>
+                                Best regards,<br>
+                                <strong>Justice Hub Team</strong>
+                            </p>
+
+                        </div>
+
+                        <div style='background:#111111;
+                                    padding:15px;
+                                    text-align:center;
+                                    color:#cccccc;'>
+
+                            <small>
+                                © " . date('Y') . "
+                                Justice Hub. All rights reserved.
+                            </small>
+
+                        </div>
 
                     </div>
+
                 </div>
-            </div>
-        ";
 
-        $mail->AltBody =
-            "Dear $clientName,\n\n" .
-            "$message\n\n" .
-            "Appointment ID: #$appointmentId\n" .
-            "Date and Time: $appointmentDate\n" .
-            "Status: $status\n\n" .
-            "$closingMessage\n\n" .
-            "Justice Hub Team";
+            ";
 
-        $mail->send();
-        $emailSent = true;
 
-    } catch (\Throwable $e) {
+            // Plain text email
 
-        // Appointment status is already updated.
-        // Keep the email error separate from the appointment update.
-        $emailError = $e->getMessage();
+            $mail->AltBody =
+                "Dear $clientName,\n\n" .
+                "$message\n\n" .
+                "Appointment ID: #$appointmentId\n" .
+                "Date and Time: $appointmentDate\n" .
+                "Status: $status\n\n" .
+                "$closingMessage\n\n" .
+                "Best regards,\n" .
+                "Justice Hub Team";
+
+
+           
+
+            $mail->send();
+
+            $emailSent = true;
+
+        } catch (\Throwable $e) {
+
+            // Keep appointment update even if email fails.
+
+            $emailError = $e->getMessage();
+
+            error_log("Justice Hub email error: " . $emailError);
+        }
     }
-}
-
-// ======================================
-// 5. SEND JSON RESPONSE
-// ======================================
-
-$emailMessage = 'No email was required.';
-
-if ($data['action'] === 'approve') {
-    $emailMessage = $emailSent
-        ? 'Approval email sent successfully.'
-        : ($emailError ?? 'Approval email could not be sent.');
-}
-
-if ($data['action'] === 'cancel') {
-    $emailMessage = $emailSent
-        ? 'Cancellation email sent successfully.'
-        : ($emailError ?? 'Cancellation email could not be sent.');
-}
-
-echo json_encode([
-    'success' => true,
-    'message' => 'Appointment updated successfully.',
-    'email_sent' => $emailSent,
-    'email_message' => $emailMessage
-]);
 
 
-  
+   
+    $emailMessage = 'No email was required.';
 
-} catch (Exception $e) {
+    if ($data['action'] === 'approve') {
+
+        $emailMessage = $emailSent
+            ? 'Approval email sent successfully.'
+            : ($emailError ?? 'Approval email could not be sent.');
+    }
+
+    if ($data['action'] === 'cancel') {
+
+        $emailMessage = $emailSent
+            ? 'Cancellation email sent successfully.'
+            : ($emailError ?? 'Cancellation email could not be sent.');
+    }
+
+    echo json_encode([
+        'success' => true,
+        'message' => 'Appointment updated successfully.',
+        'email_sent' => $emailSent,
+        'email_message' => $emailMessage
+    ]);
+
+
+} catch (\Throwable $e) {
+
+    error_log("Appointment action error: " . $e->getMessage());
 
     echo json_encode([
         'success' => false,
         'message' => $e->getMessage()
     ]);
 }
+
 ?>
